@@ -1,0 +1,237 @@
+/* 
+Vägvisaren - alla texter som byter språk 
+Samma nycklar i alla tre språken. {n} och {aktor} byts ut i app.js.
+Arabiskan använder den generiska maskulinformen (se rapporten)
+och ska granskas av någon med arabiska som modersmål.
+*/
+
+const texts = {
+    sv: {
+        // ---------- Gemensamt ----------
+        pageTitle: "Vägvisaren - hitta stöd vid missbruk",
+        titelSteg: "Steg {n} av 3 - Vägvisaren",
+        titelResultat: "Ditt stöd - Vägvisaren",
+        siteName: "Vägvisaren",
+        skipLink: "Hoppa till huvudinnehållet",
+        langLabel: "Välj språk",
+        menu: "Meny",
+        exitTitel: "Lämna sidan snabbt",
+        exitHint: "Öppnar en vädersida direkt",
+        tillbaka: "Tillbaka",
+        borjaOm: "Börja om",
+        steg: "Steg {n} av 3",
+
+        // ---------- Steg 1 ----------
+        introRubrik: "Du behöver inte möta allt ensam.",
+        introText: "Oroar du dig för dig själv eller för någon du står nära? Svara på tre korta frågor, så visar vi var du kan få stöd. Det tar ungefär en minut och du är anonym hela vägen.",
+        fraga1: "Vem söker du stöd för?",
+        val_sjalv: "För mig själv",
+        val_anhorig: "För någon jag står nära",
+        val_veta_mer: "Jag vill bara veta mer",
+
+        // ---------- Steg 2 ----------
+        fraga2: "Vad gäller det?",
+        val_alkohol: "Alkohol",
+        val_narkotika: "Narkotika",
+        val_lakemedel: "Läkemedel",
+        val_blandat: "Blandat",
+        val_vet_inte: "Vet inte",
+
+        // ---------- Steg 3 ----------
+        fraga3: "Hur vill du ta kontakt?",
+        val_skriftligt: "Skriftligt",
+        val_telefon: "Per telefon",
+        val_traffas: "Träffas",
+        // "Vet inte återanvänder val_vet_inte"
+
+        // ---------- Resultat ----------
+        resultatRubrik_sjalv: "Stöd för dig",
+        resultatRubrik_anhorig: "Stöd för dig som är anhörig",
+        duValde: "Du valde:",
+        andraSatt: "Andra sätt att få stöd",
+        inget: "Vi hittade inget som passar alla dina val. Här är alla sätt att få stöd.",
+        svar: "Svar:",
+        svarstidSaknas: "Svarstid anges inte",
+        anonymt: "Anonymt",
+        pahittatNamn: "Påhittat namn",
+        anonymSaknas: "Anonymitet: anges inte av {aktor}",
+        epostTips: "Du kan använda en e-postadress utan ditt namn.",
+        externLink: "(öppnas på en annan webbplats)",
+
+        // ---------- Chattkortet ----------
+        chattRubrik: "Chatta anonymt",
+        chattOppet: "Öppet 08-22",
+        chattStangd: "Chatten är stängd",
+        chattOppnar: "Öppnar kl. 08",
+        chattSkriv: "Du kan också skriva till oss anonymt",
+        chattAkut: "Vid akut situation ring",
+
+        // ---------- Förstå beroende ----------
+        forstaRubrik: "Förstå beroende",
+        forstaText: "Kunskap och vägledning i din egen takt.",
+
+        // ---------- Trygghetsraden ----------
+        trygghet: "Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.",
+
+        // ---------- Sidfot ----------
+        sidfotText: "En tjänst som hjälper dig hitta stöd vid missbruk, för dig själv eller som anhörig.",
+        lankOm: "Om Vägvisaren",
+        lankUppgifter: "Så hanterar vi dina uppgifter",
+        lankTillganglighet: "Tillgänglighetsredogörelse",
+        lankSynpunkter: "Lämna synpunkter",
+        akutLage: "Akut läge? Ring",
+        uppdaterad: "Uppgifterna kontrollerades senast: december 2026",
+    },
+
+    en: {
+        // ---------- Gemensamt ----------
+        pageTitle: "Vägvisaren - find support for alcohol and drug problems",
+        titelSteg: "Step {n} of 3 - Vägvisaren",
+        titelResultat: "Your support - Vägvisaren",
+        siteName: "Vägvisaren",
+        skipLink: "Skip to content",
+        langLabel: "Choose language",
+        menu: "Menu",
+        exitTitel: "Leave this page quickly",
+        exitHint: "Opens a weather website immediately",
+        tillbaka: "Back",
+        borjaOm: "Start over",
+        steg: "Step {n} of 3",
+
+        // ---------- Steg 1 ----------
+        introRubrik: "You don't have to face this alone.",
+        introText: "Are you worried about yourself or someone close to you? Answer three short questions and we'll show you where to find support. It takes about a minute and you stay anonymous the whole way.",
+        fraga1: "Who are you looking for support for?",
+        val_sjalv: "For myself",
+        val_anhorig: "For someone close to me",
+        val_veta_mer: "I just want to learn more",
+
+        // ---------- Steg 2 ----------
+        fraga2: "What is it about?",
+        val_alkohol: "Alcohol",
+        val_narkotika: "Drugs",
+        val_lakemedel: "Medication",
+        val_blandat: "A mix",
+        val_vet_inte: "Not sure",
+
+        // ---------- Steg 3 ----------
+        fraga3: "How would you like to get in touch?",
+        val_skriftligt: "In writing",
+        val_telefon: "By phone",
+        val_traffas: "In person",
+
+        // ---------- Resultat ----------
+        resultatRubrik_sjalv: "Support for you",
+        resultatRubrik_anhorig: "Support for you as someone close",
+        duValde: "You chose:",
+        andraSatt: "Other ways to get support",
+        inget: "We couldn't find anything that matches all your choices. Here are all the ways to get support.",
+        svar: "Reply:",
+        svarstidSaknas: "Response time not stated",
+        anonymt: "Anonymous",
+        pahittatNamn: "Made-up name",
+        anonymSaknas: "Anonymity: not stated by {aktor}",
+        epostTips: "You can use an email address without your name.",
+        externLank: "(opens another website)",
+
+        // ---------- Chattkortet (koncept) ----------
+        chattRubrik: "Chat anonymously",
+        chattOppet: "Open 8 am-10 pm",
+        chattStangd: "The chat is closed",
+        chattOppnar: "Opens at 8 am",
+        chattSkriv: "You can also write to us anonymously",
+        chattAkut: "In an emergency, call",
+
+        // ---------- Förstå beroende ----------
+        forstaRubrik: "Understanding addiction",
+        forstaText: "Knowledge and guidance at your own pace.",
+
+        // ---------- Trygghetsraden ----------
+        trygghet: "You decide what support to explore and whether to stay anonymous.",
+
+        // ---------- Sidfot ----------
+        sidfotText: "A service that helps you find support for alcohol and drug problems, for yourself or for someone close to you.",
+        lankOm: "About Vägvisaren",
+        lankUppgifter: "How we handle your data",
+        lankTillganglighet: "Accessibility statement",
+        lankSynpunkter: "Give feedback",
+        akutLage: "Emergency? Call",
+        uppdaterad: "Information last checked: December 2026"
+    },
+
+    ar: {
+        // ---------- Gemensamt ----------
+        pageTitle: "Vägvisaren - ابحث عن الدعم في حالات الإدمان",
+        titelSteg: "الخطوة {n} من 3 - Vägvisaren",
+        titelResultat: "الدعم المناسب لك - Vägvisaren",
+        siteName: "Vägvisaren",
+        skipLink: "انتقل إلى المحتوى",
+        langLabel: "اختر اللغة",
+        menu: "القائمة",
+        exitTitel: "مغادرة الصفحة بسرعة",
+        exitHint: "يفتح صفحة الطقس فورًا",
+        tillbaka: "رجوع",
+        borjaOm: "ابدأ من جديد",
+        steg: "الخطوة {n} من 3",
+
+        // ---------- Steg 1 ----------
+        introRubrik: "لست مضطرًا لمواجهة كل شيء وحدك.",
+        introText: "هل أنت قلق على نفسك أو على شخص قريب منك؟ أجب عن ثلاثة أسئلة قصيرة، وسنرشدك إلى أماكن الحصول على الدعم. يستغرق ذلك دقيقة تقريبًا، وتبقى مجهول الهوية طوال الوقت.",
+        fraga1: "لمن تبحث عن الدعم؟",
+        val_sjalv: "لنفسي",
+        val_anhorig: "لشخص قريب مني",
+        val_veta_mer: "أريد فقط معرفة المزيد",
+
+        // ---------- Steg 2 ----------
+        fraga2: "بماذا يتعلق الأمر؟",
+        val_alkohol: "الكحول",
+        val_narkotika: "المخدرات",
+        val_lakemedel: "الأدوية",
+        val_blandat: "مزيج",
+        val_vet_inte: "لا أعرف",
+
+        // ---------- Steg 3 ----------
+        fraga3: "كيف تفضّل التواصل؟",
+        val_skriftligt: "كتابيًا",
+        val_telefon: "عبر الهاتف",
+        val_traffas: "لقاء شخصي",
+
+        // ---------- Resultat ----------
+        resultatRubrik_sjalv: "دعم لك",
+        resultatRubrik_anhorig: "دعم لك كشخص قريب",
+        duValde: "اخترت:",
+        andraSatt: "طرق أخرى للحصول على الدعم",
+        inget: "لم نجد ما يناسب جميع اختياراتك. إليك جميع طرق الحصول على الدعم.",
+        svar: "الرد:",
+        svarstidSaknas: "لم يُذكر وقت الرد",
+        anonymt: "مجهول الهوية",
+        pahittatNamn: "اسم مستعار",
+        anonymSaknas: "عدم الكشف عن الهوية: لم يذكره {aktor}",
+        epostTips: "يمكنك استخدام بريد إلكتروني لا يحمل اسمك.",
+        externLank: "(يفتح موقعًا آخر)",
+
+        // ---------- Chattkortet (koncept) ----------
+        chattRubrik: "دردشة مجهولة",
+        chattOppet: "مفتوح من 08 إلى 22",
+        chattStangd: "الدردشة مغلقة",
+        chattOppnar: "تفتح الساعة 08",
+        chattSkriv: "يمكنك أيضًا مراسلتنا دون الكشف عن هويتك",
+        chattAkut: "في حالات الطوارئ اتصل بالرقم",
+
+        // ---------- Förstå beroende ----------
+        forstaRubrik: "فهم الإدمان",
+        forstaText: "معلومات وإرشادات وفق وتيرتك الخاصة.",
+
+        // ---------- Trygghetsraden ----------
+        trygghet: "أنت من يقرر نوع الدعم الذي تريد استكشافه، وما إذا كنت تريد البقاء مجهول الهوية.",
+
+        // ---------- Sidfot ----------
+        sidfotText: "خدمة تساعدك في العثور على الدعم في حالات الإدمان، لنفسك أو لأحد المقربين منك.",
+        lankOm: "عن Vägvisaren",
+        lankUppgifter: "كيف نتعامل مع بياناتك",
+        lankTillganglighet: "بيان إمكانية الوصول",
+        lankSynpunkter: "شاركنا رأيك",
+        akutLage: "حالة طارئة؟ اتصل بالرقم",
+        uppdaterad: "آخر تحقق من المعلومات: ديسمبر 2026"
+    }
+};

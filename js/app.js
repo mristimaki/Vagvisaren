@@ -1,0 +1,94 @@
+/* ---------- Tillstånd ---------- */
+const state = { lang: "sv", step: 1, vem: null, vad: null, kontakt: null };
+
+/* ---------- Hämta text på rätt språk ---------- */
+function t(nyckel, ersattning = {}) {
+    let text = texts[state.lang][nyckel] ?? texts.sv[nyckel] ?? nyckel;
+    for (const [namn, varde] of Object.entries(ersattning)) {
+        text = text.replace(`{${namn}}`, varde);
+    }
+    return text;
+}
+
+/* ---------- Stegen som data ---------- */
+const steps = {
+    1: { fraga: "fraga1", falt: "vem", val: ["sjalv", "anhorig", "veta_mer"] },
+    2: { fraga: "fraga2", falt: "vad", val: ["alkohol", "narkotika", "lakemedel", "blandat", "vet_inte"] },
+    3: { fraga: "fraga3", falt: "kontakt", val: ["skriftligt", "telefon", "traffas", "vet_inte"] }
+}
+
+const wizard = document.getElementById("vagvisare");
+
+/* ---------- Rita ett steg ---------- */
+function renderStep(flyttaFokus = true) {
+    const steg = steps[state.step];
+    const forstaSteget = state.step === 1;
+
+    // Valknappar
+    const knappar = steg.val.map(v =>
+        `<button type="button" class="btn-choice" data-value="${v}">${t("val_" + v)}</button>`
+    ).join("");
+
+    // Stegindikatorn: de klara delarna får is-done
+    const indikator = [1, 2, 3].map(n =>
+        `<span class="${n <= state.step ? "is-done" : ""}"></span>`
+    ).join("");
+
+    wizard.innerHTML = `
+        ${!forstaSteget ? `
+            <div class="wizard-nav">
+                <button type="button" data-action="back">${t("tillbaka")}</button>
+                <button type="button" data-action="restart">${t("borjaOm")}</button>
+            </div>
+        ` : ""}
+        
+        ${forstaSteget ? `
+            <h1 id="vagvisare-rubrik" class="text-rubrik-stor" tabindex="-1">${t("introRubrik")}</h1>
+            <p class="text-brodtext">${t("introText")}</p>
+        ` : ""}
+
+        <p>${t("steg", { n: state.step })}</p>
+        <div class="steps" aria-hidden="true">${indikator}</div>
+
+        ${forstaSteget
+            ? `<h2 class="text-rubrik-fraga">${t(steg.fraga)}</h2>`
+            : `<h1 id="vagvisare-rubrik" class="text-rubrik-fraga" tabindex="-1">${t(steg.fraga)}</h1>`
+        }
+      
+        ${knappar}
+    `;
+
+    // Sidtitel och fokus (K7, K5)
+    document.title = forstaSteget ? t("pageTitle") : t("titelSteg", { n: state.step });
+    if (flyttaFokus) {
+        document.getElementById("vagvisare-rubrik").focus();
+    }
+}
+
+/* ---------- Klick i vägvisaren ---------- */
+wizard.addEventListener("click", (e) => {
+    const knapp = e.target.closest("button");
+    if (!knapp) return;
+
+    if (knapp.dataset.value) choose(knapp.dataset.value);
+    if (knapp.dataset.action === "back") goBack();
+    if (knapp.dataset.action === "restart") restart();
+});
+
+function choose(varde) {
+    // 1. Spara värdet i state[steps[state.step].falt]
+    // 2. Om värdet är "veta_mer": gå till Förstå beroende
+    // 3. Om state.step < 3: öka state.step och anropa renderStep()
+    // 4. Annars: anropa renderResults()
+}
+
+function goBack() {
+    // Minska state.step och anropa renderStep()
+}
+
+function restart() {
+    // Nollställ vem, vad och kontakt, sätt state.stop = 1 och anropa renderStep()
+}
+
+/* ---------- Start ---------- */
+renderStep(false);
