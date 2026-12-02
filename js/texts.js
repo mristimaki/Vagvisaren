@@ -65,7 +65,7 @@ const texts = {
 
     // ---------- Chattkortet (koncept) ----------
     chattRubrik: "Chatta anonymt",
-    chattOppet: "Öppet 08–22",
+    chattOppet: "Öppet 08-22",
     chattStangd: "Chatten är stängd",
     chattOppnar: "Öppnar kl. 08",
     chattSkriv: "Du kan också skriva till oss anonymt",
@@ -74,6 +74,13 @@ const texts = {
     // ---------- Förstå beroende ----------
     forstaRubrik: "Förstå beroende",
     forstaText: "Kunskap och vägledning i din egen takt.",
+    titelForsta: "Förstå beroende - Vägvisaren",
+    forstaIntro: "Här finns pålitlig information om beroende, för dig själv eller som anhörig. Du kan läsa i din egen takt och komma tillbaka till vägvisaren när du vill.",
+    forstaLankFakta: "Fakta om alkohol och råd vid akuta lägen, Alkoholhjälpen",
+    forstaLank1177: "Beroende och skadligt bruk på 1177",
+    forstaLankProgram: "Självhjälpsprogram hos Alkoholhjälpen",
+    forstaLankAnhorig: "Stöd för anhöriga hos Alkoholhjälpen",
+    forstaTillVagvisaren: "Hitta stöd med vägvisaren",
 
     // ---------- Trygghetsraden ----------
     trygghet: "Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.",
@@ -146,7 +153,7 @@ const texts = {
 
     // ---------- Chattkortet (koncept) ----------
     chattRubrik: "Chat anonymously",
-    chattOppet: "Open 8 am–10 pm",
+    chattOppet: "Open 8 am-10 pm",
     chattStangd: "The chat is closed",
     chattOppnar: "Opens at 8 am",
     chattSkriv: "You can also write to us anonymously",
@@ -155,6 +162,13 @@ const texts = {
     // ---------- Förstå beroende ----------
     forstaRubrik: "Understanding addiction",
     forstaText: "Knowledge and guidance at your own pace.",
+    titelForsta: "Understanding addiction – Vägvisaren",
+    forstaIntro: "Here you will find reliable information about addiction, for yourself or as someone close. Read at your own pace and come back to the guide whenever you want.",
+    forstaLankFakta: "Facts about alcohol and advice in urgent situations, Alkoholhjälpen (in Swedish)",
+    forstaLank1177: "Addiction and harmful use at 1177 (in Swedish)",
+    forstaLankProgram: "Self-help programmes at Alkoholhjälpen (in Swedish)",
+    forstaLankAnhorig: "Support for family and friends at Alkoholhjälpen (in Swedish)",
+    forstaTillVagvisaren: "Find support with the guide",
 
     // ---------- Trygghetsraden ----------
     trygghet: "You decide what support to explore and whether to stay anonymous.",
@@ -236,6 +250,13 @@ const texts = {
     // ---------- Förstå beroende ----------
     forstaRubrik: "فهم الإدمان",
     forstaText: "معلومات وإرشادات وفق وتيرتك الخاصة.",
+    titelForsta: "فهم الإدمان - Vägvisaren",
+    forstaIntro: "ستجد هنا معلومات موثوقة عن الإدمان، لنفسك أو كشخص قريب. اقرأ وفق وتيرتك الخاصة وعُد إلى الدليل متى شئت.",
+    forstaLankFakta: "حقائق عن الكحول ونصائح في الحالات الطارئة، Alkoholhjälpen (باللغة السويدية)",
+    forstaLank1177: "الإدمان والاستخدام الضار على موقع 1177 (باللغة السويدية)",
+    forstaLankProgram: "برامج المساعدة الذاتية لدى Alkoholhjälpen (باللغة السويدية)",
+    forstaLankAnhorig: "دعم الأقارب لدى Alkoholhjälpen (باللغة السويدية)",
+    forstaTillVagvisaren: "ابحث عن الدعم باستخدام الدليل",
 
     // ---------- Trygghetsraden ----------
     trygghet: "أنت من يقرر نوع الدعم الذي تريد استكشافه، وما إذا كنت تريد البقاء مجهول الهوية.",

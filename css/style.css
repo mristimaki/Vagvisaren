@@ -372,6 +372,9 @@ main { padding-inline: var(--space-4); }
 }
 .card-result a { color: var(--color-link-on-dark); }
 
+.forsta-lankar { padding-inline-start: var(--space-5); }
+.forsta-lankar li { margin-block-end: var(--space-3); }
+
 .result-list { list-style: none; padding: 0; margin: 0; }
 
 /* Ljust kort inuti "Andra sätt" (mörk bakgrund runt om) */

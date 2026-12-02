@@ -178,9 +178,36 @@ function renderResults(flyttaFokus = true) {
 }
 
 /* ---------- Ritar förstå beroende ---------- */
-function renderForsta() {
+function renderForsta(flyttaFokus = true) {
     state.view = "forsta";
-    console.log("Förstå beroende"); // Tillfälligt, byggs senare
+
+    // Länkar till källor som granskats i analysen
+    const lankar = [
+        { href: "https://alkoholhjalpen.se/fakta", text: "forstaLankFakta" },
+        { href: "https://www.1177.se/Uppsala-lan/sjukdomar--besvar/beroende-och-skadligt-bruk/", text: "forstaLank1177" },
+        { href: "https://alkoholhjalpen.se/program", text: "forstaLankProgram" },
+        { href: "https://alkoholhjalpen.se/anhorigstodet", text: "forstaLankAnhorig" }
+    ].map(l => `
+        <li><a href="${l.href}">${t(l.text)} <span aria-hidden="true">↗</span><span class="visually-hidden">${t("externLank")}</span></a></li>
+    `).join("");
+
+    wizard.innerHTML = `
+        <div class="wizard-nav">
+            <button type="button" data-action="back">${t("tillbaka")}</button>
+        </div>
+
+        <h1 id="vagvisare-rubrik" class="text-rubrik-stor" tabindex="-1">${t("forstaRubrik")}</h1>
+        <p class="text-brodtext">${t("forstaIntro")}</p>
+        <ul class="forsta-lankar">${lankar}</ul>
+
+        <button type="button" class="btn-choice" data-action="restart">${t("forstaTillVagvisaren")}</button>
+    `;
+
+    // Sidtitel och fokus (K7, K5)
+    document.title = t("titelForsta");
+    if (flyttaFokus) {
+        document.getElementById("vagvisare-rubrik").focus();
+    }
 }
 
 // Ritar den vy som visas just nu
@@ -307,6 +334,13 @@ document.addEventListener("keydown", (e) => {
         clearTimeout(shiftTimer);
         quickExit();
     }
+});
+
+/* ---------- Kortet Förstå beroende ---------- */
+document.getElementById("forsta-kort").addEventListener("click", (e) => {
+    e.preventDefault();
+    renderForsta();
+    window.scrollTo(0, 0); // visa sidan uppifrån
 });
 
 /* ---------- Start ---------- */
