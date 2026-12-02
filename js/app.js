@@ -117,7 +117,7 @@ function renderCard(a, kompakt = false) {
 }
 
 /* ---------- Ritar resultat ---------- */
-function renderResults() {
+function renderResults(flyttaFokus = true) {
     state.view = "resultat";
 
     // Matchning: målgrupp från steg 1, ämne från steg 2 ("Vet inte" hoppar över ämnet)
@@ -172,7 +172,9 @@ function renderResults() {
 
     // Sidtitel och fokus (K7, K5)
     document.title = t("titelResultat");
-    document.getElementById("vagvisare-rubrik").focus();
+    if (flyttaFokus) {
+        document.getElementById("vagvisare-rubrik").focus();
+    }
 }
 
 /* ---------- Ritar förstå beroende ---------- */
@@ -181,7 +183,39 @@ function renderForsta() {
     console.log("Förstå beroende"); // Tillfälligt, byggs senare
 }
 
+// Ritar den vy som visas just nu
+function render(flyttaFokus = true) {
+    if (state.view === "resultat") renderResults(flyttaFokus);
+    else if (state.view === "forsta") renderForsta(flyttaFokus);
+    else renderStep(flyttaFokus);
+}
+
 /* ---------- Användarens val ---------- */
+// Språkbyte (K10): lang och dir på <html>, fasta texter och vägvisaren
+function setLanguage(lang) {
+    state.lang = lang;
+    try { sessionStorage.setItem("lang", lang); } catch (e) {} // bara under besöket (K3)
+
+    // Skärmläsaren byter uttal, och layouten speglas på arabiska
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    // Markera aktuellt språk
+    document.querySelectorAll("[data-lang]").forEach(knapp => {
+        if (knapp.dataset.lang === lang) knapp.setAttribute("aria-current", "true");
+        else knapp.removeAttribute("aria-current");
+    });
+    document.querySelector(".lang-switch").setAttribute("aria-label", t("langLabel"));
+
+    // Byt alla fasta texter som har data-text
+    document.querySelectorAll("[data-text]").forEach(el => {
+        el.textContent = t(el.dataset.text);
+    });
+
+    // Rita om vägvisaren utan att flytta fokus (fokus stannar på språkknappen)
+    render(false);
+}
+
 function choose(varde) {
     // Spara valet i rätt fält: vem, vad eller kontakt
     const falt = steps[state.step].falt;
@@ -244,6 +278,11 @@ wizard.addEventListener("click", (e) => {
     if (knapp.dataset.action === "restart") restart();
 });
 
+/* ---------- Språkval ---------- */
+document.querySelectorAll("[data-lang]").forEach(knapp => {
+    knapp.addEventListener("click", () => setLanguage(knapp.dataset.lang));
+});
+
 /* ---------- Snabbutgång: knappen och den dolda länken ---------- */
 document.querySelectorAll("[data-quick-exit]").forEach(lank => {
     lank.addEventListener("click", (e) => {
@@ -271,4 +310,6 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Start ---------- */
-renderStep(false); // false: flytta inte fokus när sidan öppnas
+let startSprak = "sv";
+try { startSprak = sessionStorage.getItem("lang") || "sv"; } catch (e) {}
+setLanguage(startSprak);

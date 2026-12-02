@@ -12,8 +12,8 @@
 <body>
 
     <!-- Hoppa-länk och dold snabbutgång direkt efter (GOV.UK, K12) -->
-     <a class="hidden-link" href="#innehall">Hoppa till huvudinnehållet</a>
-     <a class="hidden-link" href="https://www.smhi.se" data-quick-exit>Lämna sidan snabbt</a>
+    <a class="hidden-link" href="#innehall" data-text="skipLink">Hoppa till innehållet</a>
+    <a class="hidden-link" href="https://www.smhi.se" data-quick-exit data-text="exitTitel">Lämna sidan snabbt</a>
 
      <header class="site-header">
         <div class="side-header-top">
@@ -36,8 +36,8 @@
 
         <!-- Snabbutgång (K12) -->
         <a class="quick-exit" href="https://www.smhi.se" data-quick-exit>
-            <span class="quick-exit-title">Lämna sidan snabbt</span>
-            <span class="quick-exit-hint">Öppnar en vädersida direkt</span>
+            <span class="quick-exit-title" data-text="exitTitel">Lämna sidan snabbt</span>
+            <span class="quick-exit-hint" data-text="exitHint">Öppnar en vädersida direkt</span>
         </a>
      </header>
 
@@ -50,32 +50,32 @@
          
          <!-- Chattkortet: koncept, statiskt i den här versionen (K1) -->
           <aside class="card card-chat" aria-labelledby="chatt-rubrik">
-            <h2 id="chatt-rubrik">Chatta anonymt</h2>
-            <p class="pill">Öppet 08-22</p>
-            <p><a href="#">Du kan också skriva till oss anonymt</a></p>
-            <p>Vid akut situation ring <a href="tel:112">112</a></p>
+            <h2 id="chatt-rubrik" data-text="chattRubrik">Chatta anonymt</h2>
+            <p class="pill" data-text="chattOppet">Öppet 08-22</p>
+            <p><a href="#" data-text="chattSkriv">Du kan också skriva till oss anonymt</a></p>
+            <p><span data-text="chattAkut">Vid akut situation ring</span> <a href="tel:112">112</a></p>
           </aside>
 
           <a class="card card-link" href="#">
-            <span class="card-title">Förstå beroende</span>
-            <span>Kunskap och vägledning i din egen takt.</span>
+            <h2 class="card-title" data-text="forstaRubrik">Förstå beroende</h2>
+            <span data-text="forstaText">Kunskap och vägledning i din egen takt.</span>
           </a>
 
-          <p class="trust">Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.</p>
+          <p class="trust" data-text="trygghet">Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.</p>
      </main>
 
      <footer class="site-footer">
         <div class="site-footer-inner">
-            <p class="site-footer-name">Vägvisaren</p>
-            <p>En tjänst som hjälper dig hitta stöd vid missbruk, för dig själv eller som anhörig.</p>
+            <p class="site-footer-name" data-text="siteName">Vägvisaren</p>
+            <p data-text="sidfotText">En tjänst som hjälper dig hitta stöd vid missbruk, för dig själv eller som anhörig.</p>
             <ul>
-                <li><a href="#">Om Vägvisaren</a></li>
-                <li><a href="#">Så hanterar vi dina uppgifter</a></li>
-                <li><a href="#">Tillgänglighetsredogörelse</a></li>
-                <li><a href="#">Lämna synpunkyter</a></li>
+                <li><a href="#" data-text="lankOm">Om Vägvisaren</a></li>
+                <li><a href="#" data-text="lankUppgifter">Så hanterar vi dina uppgifter</a></li>
+                <li><a href="#" data-text="lankTillganglighet">Tillgänglighetsredogörelse</a></li>
+                <li><a href="#" data-text="lankSynpunkter">Lämna synpunkyter</a></li>
             </ul>
-            <p>Akut läge? Ring <a href="tel:112">112</a></p>
-            <p>uppgifterna kontrollerades senast: decembel 2026</p>
+            <p><span data-text="akutLage">Akut läge? Ring</span> <a href="tel:112">112</a></p>
+            <p data-text="uppdaterad">Uppgifterna kontrollerades senast: december 2026</p>
         </div>
      </footer>
 

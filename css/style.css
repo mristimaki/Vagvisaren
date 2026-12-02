@@ -411,8 +411,9 @@ main { padding-inline: var(--space-4); }
   transform: rotate(-45deg);
   transition: transform 0.2s;
 }
-[dir="rtl"] .andra-grupp summary::before { transform: rotate(135deg); }
-.andra-grupp[open] summary::before { transform: rotate(45deg); }
+
+[dir="rtl"] .andra-grupp summary::before { transform: rotate(45deg); }
+[dir="rtl"] .andra-grupp[open] summary::before { transform: rotate(-45deg); }
 
 .pill {
   display: inline-block;
