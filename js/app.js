@@ -224,6 +224,15 @@ function restart() {
     renderStep();
 }
 
+// Snabbutgång (K12): töm det som sparats och byt sida.
+// replace() gör att bakåtknappen inte leder tillbaka hit
+const EXIT_URL = "https://www.smhi.se";
+
+function quickExit() {
+    try { sessionStorage.clear(); } catch (e) {} // try: lagringen kan vara spärrad i vissa webbläsare
+    window.location.replace(EXIT_URL);
+}
+
 /* ---------- Klick i vägvisaren ---------- */
 // En lyssnare för hela vägvisaren, fungerar även för knappar som ritas om
 wizard.addEventListener("click", (e) => {
@@ -233,6 +242,32 @@ wizard.addEventListener("click", (e) => {
     if (knapp.dataset.value) choose(knapp.dataset.value);
     if (knapp.dataset.action === "back") goBack();
     if (knapp.dataset.action === "restart") restart();
+});
+
+/* ---------- Snabbutgång: knappen och den dolda länken ---------- */
+document.querySelectorAll("[data-quick-exit]").forEach(lank => {
+    lank.addEventListener("click", (e) => {
+        e.preventDefault();
+        quickExit();
+    });
+});
+
+/* ---------- Snabbutgång: Shift tre gånger inom 5 sekunder ---------- */
+let antalShift = 0;
+let shiftTimer;
+
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "Shift" || e.repeat) return; // bara Shift, och inte när den hålls nere
+
+    antalShift++;
+    if (antalShift === 1) {
+        // Första trycket startar 5 sekunders nedräkning
+        shiftTimer = setTimeout(() => {antalShift = 0; }, 5000);
+    }
+    if (antalShift >= 3) {
+        clearTimeout(shiftTimer);
+        quickExit();
+    }
 });
 
 /* ---------- Start ---------- */
