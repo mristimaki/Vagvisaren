@@ -415,6 +415,9 @@ main { padding-inline: var(--space-4); }
   transition: transform 0.2s;
 }
 
+.andra-grupp[open] summary::before { transform: rotate(45deg); }
+
+/* Arabiska: kanterna speglas redan, så vridningen går åt andra hållet */
 [dir="rtl"] .andra-grupp summary::before { transform: rotate(45deg); }
 [dir="rtl"] .andra-grupp[open] summary::before { transform: rotate(-45deg); }
 
@@ -443,6 +446,98 @@ main,
 .site-footer-inner {
   max-inline-size: 36rem;
   margin-inline: auto;
+}
+
+/* ==========================================================
+   Finslipning mot Figma
+   ========================================================== */
+
+/* Vägvisaren i ett ljust kort, som i Figma */
+.wizard {
+  margin-block: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-kort);
+  border-radius: var(--radius-kort);
+  box-shadow: var(--skugga-kort);
+}
+.wizard h1 { margin-block: 0 var(--space-3); }
+.wizard h2 { margin-block: var(--space-4) var(--space-3); }
+
+/* Tillbaka och Börja om */
+.wizard-nav { margin-block-end: var(--space-3); }
+
+/* Sidhuvud: logga och språkval som i Figma */
+.logo { font-size: var(--text-kortrubrik-size); }
+.lang-switch button {
+  min-block-size: 2.75rem;           /* 44px, lätt att träffa i mobilen */
+  font-size: var(--text-brodtext-size);
+}
+.quick-exit-title { font-size: var(--text-knapptext-size); }
+
+/* Rubriker i chattkortet och Förstå beroende = Kortrubrik */
+.card-chat h2,
+.card-link .card-title {
+  font-size: var(--text-kortrubrik-size);
+  line-height: var(--text-kortrubrik-lh);
+  font-weight: var(--weight-bold);
+  margin: 0 0 var(--space-2);
+}
+.card-link .card-title { display: block; }
+
+/* Jämnare luft i korten */
+.card p { margin-block: 0 var(--space-2); }
+.card p:last-child { margin-block-end: 0; }
+
+/* Sidfoten: luft mellan länkarna (WCAG 2.5.8) */
+.site-footer-name {
+  font-size: var(--text-kortrubrik-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-on-dark);
+}
+.site-footer li + li { margin-block-start: var(--space-3); }
+.site-footer a {
+  display: inline-block;
+  min-block-size: 1.5rem;            /* minst 24px klickyta */
+}
+
+/* Ikonruta: ljus ruta med ikon, används i chattkortet och Förstå beroende */
+.ikonruta {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ikonruta);
+  block-size: var(--ikonruta);
+  border-radius: var(--radius-ikonruta);
+  background: var(--color-ikonruta);
+}
+.ikonruta svg { inline-size: 1.25rem; block-size: 1.25rem; }
+
+/* Chattkortet som i Figma: ikon | rubrik | öppettider,
+   och texten under i linje med rubriken */
+.card-chat {
+  display: grid;
+  grid-template-columns: var(--ikonruta) 1fr auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+}
+.card-chat h2 { margin: 0; }
+.card-chat .pill {
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+.card-chat p:not(.pill) {
+  grid-column: 2 / -1;   /* från rubrikens kolumn till slutet */
+  margin: 0;
+}
+.card-chat a[href^="tel:"] { font-weight: var(--weight-bold); } /* 112 i fetstil, som i Figma */
+
+/* ---------- Smala skärmar och hög zoom (WCAG 1.4.10) ---------- */
+@media (max-width: 24em) {   /* cirka 384px, och 400 % zoom på en vanlig skärm */
+  .card-chat { grid-template-columns: var(--ikonruta) minmax(0, 1fr); }
+  .card-chat .pill {
+    grid-column: 2;          /* under rubriken, i samma kolumn */
+    justify-self: start;
+  }
 }
 
 /* ---------- Mindre rörelse för den som valt det ---------- */
