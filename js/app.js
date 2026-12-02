@@ -1,5 +1,11 @@
-/* ---------- Tillstånd ---------- */
+/* ---------- Tillstånd och data ---------- */
 const state = { lang: "sv", step: 1, vem: null, vad: null, kontakt: null };
+const steps = {
+    1: { fraga: "fraga1", falt: "vem", val: ["sjalv", "anhorig", "veta_mer"] },
+    2: { fraga: "fraga2", falt: "vad", val: ["alkohol", "narkotika", "lakemedel", "blandat", "vet_inte"] },
+    3: { fraga: "fraga3", falt: "kontakt", val: ["skriftligt", "telefon", "traffas", "vet_inte"] }
+}
+const wizard = document.getElementById("vagvisare");
 
 /* ---------- Hämta text på rätt språk ---------- */
 function t(nyckel, ersattning = {}) {
@@ -10,16 +16,7 @@ function t(nyckel, ersattning = {}) {
     return text;
 }
 
-/* ---------- Stegen som data ---------- */
-const steps = {
-    1: { fraga: "fraga1", falt: "vem", val: ["sjalv", "anhorig", "veta_mer"] },
-    2: { fraga: "fraga2", falt: "vad", val: ["alkohol", "narkotika", "lakemedel", "blandat", "vet_inte"] },
-    3: { fraga: "fraga3", falt: "kontakt", val: ["skriftligt", "telefon", "traffas", "vet_inte"] }
-}
-
-const wizard = document.getElementById("vagvisare");
-
-/* ---------- Rita ett steg ---------- */
+/* ---------- Ritar ett steg ---------- */
 function renderStep(flyttaFokus = true) {
     const steg = steps[state.step];
     const forstaSteget = state.step === 1;
@@ -65,21 +62,32 @@ function renderStep(flyttaFokus = true) {
     }
 }
 
-/* ---------- Klick i vägvisaren ---------- */
-wizard.addEventListener("click", (e) => {
-    const knapp = e.target.closest("button");
-    if (!knapp) return;
+/* ---------- Ritar resultat ---------- */
+function renderResults() {
+    console.log("Valen:", state);
+}
 
-    if (knapp.dataset.value) choose(knapp.dataset.value);
-    if (knapp.dataset.action === "back") goBack();
-    if (knapp.dataset.action === "restart") restart();
-});
+/* ---------- Ritar förstå beroende ---------- */
+function renderForsta() {
+    console.log("Förstå beroende");
+}
 
 function choose(varde) {
-    // 1. Spara värdet i state[steps[state.step].falt]
-    // 2. Om värdet är "veta_mer": gå till Förstå beroende
-    // 3. Om state.step < 3: öka state.step och anropa renderStep()
-    // 4. Annars: anropa renderResults()
+    const falt = steps[state.step].falt;
+    state[falt] = varde;
+
+    if (varde === "veta_mer") {
+        renderForsta();
+        return;
+    }
+
+    if (state.step < 3) {
+        state.step++;
+        renderStep();
+        return;
+    }
+
+    renderResults();
 }
 
 function goBack() {
@@ -89,6 +97,16 @@ function goBack() {
 function restart() {
     // Nollställ vem, vad och kontakt, sätt state.stop = 1 och anropa renderStep()
 }
+
+/* ---------- Klick i vägvisaren ---------- */
+wizard.addEventListener("click", (e) => {
+    const knapp = e.target.closest("button");
+    if (!knapp) return;
+
+    if (knapp.dataset.value) choose(knapp.dataset.value);
+    if (knapp.dataset.action === "back") goBack();
+    if (knapp.dataset.action === "restart") restart();
+});
 
 /* ---------- Start ---------- */
 renderStep(false);
