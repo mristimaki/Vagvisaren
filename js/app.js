@@ -1,5 +1,5 @@
 /* ---------- Tillstånd och data ---------- */
-const state = { lang: "sv", step: 1, vem: null, vad: null, kontakt: null };
+const state = { lang: "sv", step: 1, view: "steg", vem: null, vad: null, kontakt: null };
 const steps = {
     1: { fraga: "fraga1", falt: "vem", val: ["sjalv", "anhorig", "veta_mer"] },
     2: { fraga: "fraga2", falt: "vad", val: ["alkohol", "narkotika", "lakemedel", "blandat", "vet_inte"] },
@@ -91,11 +91,21 @@ function choose(varde) {
 }
 
 function goBack() {
-    // Minska state.step och anropa renderStep()
+    if (state.view === "resultat") {
+        state.view = "steg";
+    } else if (state.step > 1) {
+        state.step--;
+    }
+    renderStep();
 }
 
 function restart() {
-    // Nollställ vem, vad och kontakt, sätt state.stop = 1 och anropa renderStep()
+    state.vem = null;
+    state.vad = null;
+    state.kontakt = null;
+    state.step = 1;
+    state.view = "steg";
+    renderStep();
 }
 
 /* ---------- Klick i vägvisaren ---------- */
