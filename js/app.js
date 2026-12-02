@@ -1,13 +1,17 @@
 /* ---------- Tillstånd och data ---------- */
+// view: "steg", "resultat" eller "forsta"
 const state = { lang: "sv", step: 1, view: "steg", vem: null, vad: null, kontakt: null };
+
+// Stegen som data: fråga, fält i state där valet sparas, och valen
 const steps = {
     1: { fraga: "fraga1", falt: "vem", val: ["sjalv", "anhorig", "veta_mer"] },
     2: { fraga: "fraga2", falt: "vad", val: ["alkohol", "narkotika", "lakemedel", "blandat", "vet_inte"] },
     3: { fraga: "fraga3", falt: "kontakt", val: ["skriftligt", "telefon", "traffas", "vet_inte"] }
-}
+};
 const wizard = document.getElementById("vagvisare");
 
 /* ---------- Hämta text på rätt språk ---------- */
+// Från texts.js. Faller tillbaka på svenska om en översättning saknas
 function t(nyckel, ersattning = {}) {
     let text = texts[state.lang][nyckel] ?? texts.sv[nyckel] ?? nyckel;
     for (const [namn, varde] of Object.entries(ersattning)) {
@@ -16,12 +20,18 @@ function t(nyckel, ersattning = {}) {
     return text;
 }
 
+// Från data.js, där texterna har formen { sv, en, ar }
+function L(falt) {
+    if (!falt) return null;
+    return falt[state.lang] ?? falt.sv;
+}
+
 /* ---------- Ritar ett steg ---------- */
 function renderStep(flyttaFokus = true) {
     const steg = steps[state.step];
     const forstaSteget = state.step === 1;
 
-    // Valknappar
+    // Valknappar: riktiga <button> fungerar med tangentbord och skärmläsare (K2)
     const knappar = steg.val.map(v =>
         `<button type="button" class="btn-choice" data-value="${v}">${t("val_" + v)}</button>`
     ).join("");
@@ -38,7 +48,7 @@ function renderStep(flyttaFokus = true) {
                 <button type="button" data-action="restart">${t("borjaOm")}</button>
             </div>
         ` : ""}
-        
+
         ${forstaSteget ? `
             <h1 id="vagvisare-rubrik" class="text-rubrik-stor" tabindex="-1">${t("introRubrik")}</h1>
             <p class="text-brodtext">${t("introText")}</p>
@@ -51,7 +61,7 @@ function renderStep(flyttaFokus = true) {
             ? `<h2 class="text-rubrik-fraga">${t(steg.fraga)}</h2>`
             : `<h1 id="vagvisare-rubrik" class="text-rubrik-fraga" tabindex="-1">${t(steg.fraga)}</h1>`
         }
-      
+
         ${knappar}
     `;
 
@@ -62,25 +72,128 @@ function renderStep(flyttaFokus = true) {
     }
 }
 
+/* ---------- Ritar ett kort för en kontaktväg ---------- */
+// kompakt = true används under "Andra sätt att få stöd"
+function renderCard(a, kompakt = false) {
+    // Anonymitet: tre nivåer, samma som i Figma (K1)
+    const anonym = {
+        "anonymt": t("anonymt"),
+        "pahittat-namn": t("pahittatNamn"),
+        "anges-inte": t("anonymSaknas", { aktor: a.aktor })
+    }[a.anonymitet];
+
+    // Extern länk: pil ↗ plus dold text för skärmläsare (K8)
+    const extern = a.kontakt.href.startsWith("http");
+    const kontaktLank = `
+        <a href="${a.kontakt.href}">${L(a.kontakt.text)}${extern
+        ? ` <span aria-hidden="true">↗</span><span class="visually-hidden">${t("externLank")}</span>`
+        : ""}</a>`;
+
+    // Kompakt kort: bara det viktigaste, ljust kort inuti "Andra sätt"
+    if (kompakt) {
+        return `
+            <li class="card card-compact">
+                <h3 class="text-kortrubrik">${a.aktor}</h3>
+                <p>${L(a.beskrivning)}</p>
+                <p>${anonym}</p>
+                ${kontaktLank}
+            </li>`;
+    }
+
+    // Stort kort. Svarstid visas bara för skriftlig kontakt
+    return `
+        <li class="card card-result">
+            <h3 class="text-kortrubrik">${a.aktor}</h3>
+            <p>${L(a.beskrivning)}</p>
+            <p>${anonym} · ${t("typ_" + a.typ)}</p>
+            ${a.svarstid ? `<p>${t("svar")} ${L(a.svarstid)}</p>`
+              : a.typ === "skriftligt" ? `<p>${t("svarstidSaknas")}</p>` : ""}
+            ${a.oppettider ? `<p>${t("oppet")} ${L(a.oppettider)}</p>` : ""}
+            ${a.villkor ? `<p>${L(a.villkor)}</p>` : ""}
+            ${a.epostTips ? `<p>${t("epostTips")}</p>` : ""}
+            <p>${kontaktLank}</p>
+            <p><a href="${a.merInfo}">${t("merOm", { aktor: a.aktor })} <span aria-hidden="true">↗</span><span class="visually-hidden">${t("externLank")}</span></a></p>
+        </li>`;
+}
+
 /* ---------- Ritar resultat ---------- */
 function renderResults() {
-    console.log("Valen:", state);
+    state.view = "resultat";
+
+    // Matchning: målgrupp från steg 1, ämne från steg 2 ("Vet inte" hoppar över ämnet)
+    let matchar = actors.filter(a =>
+        a.malgrupp.includes(state.vem) &&
+        (state.vad === "vet_inte" || a.amne.includes(state.vad))
+    );
+
+    // Om inget passar visas allt, så att resultatet aldrig blir tomt
+    const ingetPassar = matchar.length === 0;
+    if (ingetPassar) matchar = actors;
+
+    // Kontaktsättet från steg 3 visas först, resten under "Andra sätt"
+    const forst = state.kontakt === "vet_inte"
+        ? matchar
+        : matchar.filter(a => a.typ === state.kontakt);
+    const andra = matchar.filter(a => !forst.includes(a));
+
+    // "Andra sätt": en utfällbar grupp per kontaktsätt som har träffar.
+    // <details> och <summary> fungerar med tangentbord och skärmläsare utan extra JavaScript (K2)
+    const andraGrupper = ["skriftligt", "telefon", "traffas"]
+        .map(typ => {
+            const iTyp = andra.filter(a => a.typ === typ);
+            if (iTyp.length === 0) return "";
+            return `
+                <details class="andra-grupp">
+                    <summary>${t("val_" + typ)} (${iTyp.length})</summary>
+                    <ul class="result-list">${iTyp.map(a => renderCard(a, true)).join("")}</ul>
+                </details>`;
+        })
+        .join("");
+
+    wizard.innerHTML = `
+        <div class="wizard-nav">
+            <button type="button" data-action="back">${t("tillbaka")}</button>
+            <button type="button" data-action="restart">${t("borjaOm")}</button>
+        </div>
+
+        <h1 id="vagvisare-rubrik" class="text-rubrik-stor" tabindex="-1">${t("resultatRubrik_" + state.vem)}</h1>
+        <p class="text-brodtext">${t("duValde")} ${t("val_" + state.vem)} · ${t("val_" + state.vad)} · ${t("val_" + state.kontakt)}</p>
+        ${ingetPassar ? `<p>${t("inget")}</p>` : ""}
+
+        <ul class="result-list">${forst.map(a => renderCard(a)).join("")}</ul>
+
+        ${andraGrupper ? `
+            <section class="card card-result andra-satt" aria-labelledby="andra-rubrik">
+                <h2 id="andra-rubrik" class="text-rubrik-fraga">${t("andraSatt")}</h2>
+                ${andraGrupper}
+            </section>
+        ` : ""}
+    `;
+
+    // Sidtitel och fokus (K7, K5)
+    document.title = t("titelResultat");
+    document.getElementById("vagvisare-rubrik").focus();
 }
 
 /* ---------- Ritar förstå beroende ---------- */
 function renderForsta() {
-    console.log("Förstå beroende");
+    state.view = "forsta";
+    console.log("Förstå beroende"); // Tillfälligt, byggs senare
 }
 
+/* ---------- Användarens val ---------- */
 function choose(varde) {
+    // Spara valet i rätt fält: vem, vad eller kontakt
     const falt = steps[state.step].falt;
     state[falt] = varde;
 
+    // "Jag vill bara veta mer" hoppar över stegen
     if (varde === "veta_mer") {
         renderForsta();
         return;
     }
 
+    // Steg 1 och 2: gå vidare. Steg 3: visa resultatet
     if (state.step < 3) {
         state.step++;
         renderStep();
@@ -90,8 +203,10 @@ function choose(varde) {
     renderResults();
 }
 
+// Från resultatet eller Förstå beroende: tillbaka till senaste steget.
+// Annars: ett steg bakåt
 function goBack() {
-    if (state.view === "resultat") {
+    if (state.view !== "steg") {
         state.view = "steg";
     } else if (state.step > 1) {
         state.step--;
@@ -99,6 +214,7 @@ function goBack() {
     renderStep();
 }
 
+// Tömmer alla val och börjar om från steg 1
 function restart() {
     state.vem = null;
     state.vad = null;
@@ -109,6 +225,7 @@ function restart() {
 }
 
 /* ---------- Klick i vägvisaren ---------- */
+// En lyssnare för hela vägvisaren, fungerar även för knappar som ritas om
 wizard.addEventListener("click", (e) => {
     const knapp = e.target.closest("button");
     if (!knapp) return;
@@ -119,4 +236,4 @@ wizard.addEventListener("click", (e) => {
 });
 
 /* ---------- Start ---------- */
-renderStep(false);
+renderStep(false); // false: flytta inte fokus när sidan öppnas

@@ -166,6 +166,15 @@ a {
 /* Rubriker som får fokus via JavaScript behöver ingen ram */
 [tabindex="-1"]:focus { outline: none; }
 
+/* Syns inte, men läses upp av skärmläsare */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* ---------- Textstilar som klasser ---------- */
 .text-rubrik-stor {
@@ -329,6 +338,20 @@ a {
 }
 .steps .is-done { background: var(--color-steg-fylld); }
 
+/* ---------- Tillbaka och Börja om ---------- */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+}
+.wizard-nav button {
+  min-block-size: 2.75rem;   /* 44px klickyta */
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
 /* ---------- Kort ---------- */
 main { padding-inline: var(--space-4); }
 
@@ -348,6 +371,48 @@ main { padding-inline: var(--space-4); }
   color: var(--color-text-on-dark);
 }
 .card-result a { color: var(--color-link-on-dark); }
+
+.result-list { list-style: none; padding: 0; margin: 0; }
+
+/* Ljust kort inuti "Andra sätt" (mörk bakgrund runt om) */
+.card-compact {
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-kort);
+  color: var(--color-text);
+}
+.card-compact h3 { margin: 0 0 var(--space-1); }
+.card-compact p  { margin: 0 0 var(--space-2); }
+.card-result .card-compact a { color: var(--color-link); }
+.card-result .card-compact :focus-visible { outline-color: var(--color-fokus); }
+
+/* ---------- Andra sätt att få stöd: utfällbara grupper ---------- */
+.andra-satt h2 { margin-block-start: 0; }
+
+.andra-grupp summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--knapp-hojd);   /* stor klickyta */
+  font-size: var(--text-kortrubrik-size);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  list-style: none;                     /* tar bort webbläsarens egen pil */
+}
+.andra-grupp summary::-webkit-details-marker { display: none; }
+
+/* Egen pil som vrids när gruppen är öppen */
+.andra-grupp summary::before {
+  content: "";
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+}
+[dir="rtl"] .andra-grupp summary::before { transform: rotate(135deg); }
+.andra-grupp[open] summary::before { transform: rotate(45deg); }
 
 .pill {
   display: inline-block;
