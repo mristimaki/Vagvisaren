@@ -81,6 +81,9 @@ function renderCard(a, kompakt = false) {
         "pahittat-namn": t("pahittatNamn"),
         "anges-inte": t("anonymSaknas", { aktor: a.aktor })
     }[a.anonymitet];
+    
+    // Ikon för anonymitet: sköld, eller info när den inte anges
+    const anonymIkon = a.anonymitet === "anges-inte" ? ikoner.info : ikoner.anonym;
 
     // Extern länk: pil ↗ plus dold text för skärmläsare (K8)
     const extern = a.kontakt.href.startsWith("http");
@@ -95,7 +98,7 @@ function renderCard(a, kompakt = false) {
             <li class="card card-compact">
                 <h3 class="text-kortrubrik">${a.aktor}</h3>
                 <p>${L(a.beskrivning)}</p>
-                <p>${anonym}</p>
+                <p class="badge">${anonymIkon} ${anonym}</p>
                 ${kontaktLank}
             </li>`;
     }
@@ -105,7 +108,10 @@ function renderCard(a, kompakt = false) {
         <li class="card card-result">
             <h3 class="text-kortrubrik">${a.aktor}</h3>
             <p>${L(a.beskrivning)}</p>
-            <p>${anonym} · ${t("typ_" + a.typ)}</p>
+            <p class="badges">
+                <span class="badge">${anonymIkon} ${anonym}</span>
+                <span class="badge">${ikoner[a.typ]} ${t("typ_" + a.typ)}</span>
+            </p>
             ${a.svarstid ? `<p>${t("svar")} ${L(a.svarstid)}</p>`
               : a.typ === "skriftligt" ? `<p>${t("svarstidSaknas")}</p>` : ""}
             ${a.oppettider ? `<p>${t("oppet")} ${L(a.oppettider)}</p>` : ""}
@@ -216,6 +222,11 @@ function render(flyttaFokus = true) {
     else if (state.view === "forsta") renderForsta(flyttaFokus);
     else renderStep(flyttaFokus);
 }
+
+// Fyller i ikoner i index.html (data-ikon="namn")
+document.querySelectorAll("[data-ikon]").forEach(el => {
+    el.innerHTML = ikoner[el.dataset.ikon] ?? "";
+});
 
 /* ---------- Användarens val ---------- */
 // Språkbyte (K10): lang och dir på <html>, fasta texter och vägvisaren

@@ -10,12 +10,11 @@
     <!-- Inga externa typsnitt, script eller cookies (K3) -->
 </head>
 <body>
-
     <!-- Hoppa-länk och dold snabbutgång direkt efter (GOV.UK, K12) -->
     <a class="hidden-link" href="#innehall" data-text="skipLink">Hoppa till innehållet</a>
     <a class="hidden-link" href="https://www.smhi.se" data-quick-exit data-text="exitTitel">Lämna sidan snabbt</a>
 
-     <header class="site-header">
+    <header class="site-header">
         <div class="side-header-top">
             <!-- Logotypen leder tillbaka till steg 1 -->
              <a class="logo" href="./">
@@ -27,6 +26,7 @@
 
         <!-- Språkval: varje språknamn nämnt med sitt eget språk (WCAG 3.1.2, K10) -->
          <nav class="lang-switch" aria-label="Språk">
+            <span data-ikon="sprak"></span>
             <ul>
                 <li><button type="button" data-lang="sv" lang="sv" aria-current="true">Svenska</button></li>
                 <li><button type="button" data-lang="en" lang="en">English</button></li>
@@ -36,12 +36,13 @@
 
         <!-- Snabbutgång (K12) -->
         <a class="quick-exit" href="https://www.smhi.se" data-quick-exit>
+            <span data-ikon="lamna"></span>
             <span class="quick-exit-title" data-text="exitTitel">Lämna sidan snabbt</span>
             <span class="quick-exit-hint" data-text="exitHint">Öppnar en vädersida direkt</span>
         </a>
-     </header>
+    </header>
 
-     <main id="innehall">
+    <main id="innehall">
         <!-- Vägvisaren: innehållet ritas av app.js (steg 1-3 och resultat) -->
          <section class="wizard" id="vagvisare" aria-labelledby="vagvisare-rubrik">
             <h1 id="vagvisare-rubrik" tabindex="-1">Du behöver inte möta allt ensam.</h1>
@@ -51,7 +52,7 @@
          <!-- Chattkortet: koncept, statiskt i den här versionen (K1) -->
         <aside class="card card-chat" aria-labelledby="chatt-rubrik">
             <span class="ikonruta" aria-hidden="true">
-            <!-- klistra in chatt-ikonens <svg> här, med fill="currentColor" -->
+            <span class="ikonruta" data-ikon="chatt"></span>
             </span>
             <h2 id="chatt-rubrik" data-text="chattRubrik">Chatta anonymt</h2>
             <p class="pill" data-text="chattOppet">Öppet 08–22</p>
@@ -60,14 +61,16 @@
         </aside>
 
           <a class="card card-link" href="#vagvisare" id="forsta-kort">
+            <span class="ikonruta" data-ikon="forsta"></span>
             <h2 class="card-title" data-text="forstaRubrik">Förstå beroende</h2>
             <span data-text="forstaText">Kunskap och vägledning i din egen takt.</span>
+            <span data-ikon="pil"></span>
           </a>
 
-          <p class="trust" data-text="trygghet">Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.</p>
-     </main>
+          <p class="trust"><span data-ikon="trygghet"></span> <span data-text="trygghet">Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.</span></p>
+    </main>
 
-     <footer class="site-footer">
+    <footer class="site-footer">
         <div class="site-footer-inner">
             <p class="site-footer-name" data-text="siteName">Vägvisaren</p>
             <p data-text="sidfotText">En tjänst som hjälper dig hitta stöd vid missbruk, för dig själv eller som anhörig.</p>
@@ -80,10 +83,11 @@
             <p><span data-text="akutLage">Akut läge? Ring</span> <a href="tel:112">112</a></p>
             <p data-text="uppdaterad">Uppgifterna kontrollerades senast: december 2026</p>
         </div>
-     </footer>
+    </footer>
 
-     <script src="js/texts.js" defer></script>
-     <script src="js/data.js" defer></script>
-     <script src="js/app.js" defer></script>
+    <script src="js/texts.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/icons.js" defer></script>
+    <script src="js/app.js" defer></script>
 </body>
 </html>
