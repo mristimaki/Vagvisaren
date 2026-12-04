@@ -347,6 +347,19 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
+/* ---------- Chattkortet: skriv anonymt leder till vägvisaren (PT-02) ---------- */
+document.getElementById("skriv-lank").addEventListener("click", (e) => {
+    e.preventDefault();
+    restart(); // börjar om från steg 1 och flyttar fokus dit
+
+    // Visar var man hamnat: ramen tas bort och läggs till igen,
+    // så att animationen startar om även vid flera klick
+    wizard.classList.remove("highlight");
+    void wizard.offsetWidth;
+    wizard.classList.add("highlight");
+    setTimeout(() => wizard.classList.remove("highlight"), 2000);
+});
+
 /* ---------- Kortet Förstå beroende ---------- */
 document.getElementById("forsta-kort").addEventListener("click", (e) => {
     e.preventDefault();

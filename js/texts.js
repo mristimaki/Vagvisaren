@@ -68,7 +68,7 @@ const texts = {
     chattOppet: "Öppet 08-22",
     chattStangd: "Chatten är stängd",
     chattOppnar: "Öppnar kl. 08",
-    chattSkriv: "Du kan också skriva till oss anonymt",
+    chattSkriv: "Hitta andra sätt att skriva anonymt",
     chattAkut: "Vid akut situation ring",
 
     // ---------- Förstå beroende ----------
@@ -156,7 +156,7 @@ const texts = {
     chattOppet: "Open 8 am-10 pm",
     chattStangd: "The chat is closed",
     chattOppnar: "Opens at 8 am",
-    chattSkriv: "You can also write to us anonymously",
+    chattSkriv: "Find other ways to write anonymously",
     chattAkut: "In an emergency, call",
 
     // ---------- Förstå beroende ----------
@@ -244,7 +244,7 @@ const texts = {
     chattOppet: "مفتوح من 08 إلى 22",
     chattStangd: "الدردشة مغلقة",
     chattOppnar: "تفتح الساعة 08",
-    chattSkriv: "يمكنك أيضًا مراسلتنا دون الكشف عن هويتك",
+    chattSkriv: "ابحث عن طرق أخرى للكتابة دون الكشف عن هويتك",
     chattAkut: "في حالات الطوارئ اتصل بالرقم",
 
     // ---------- Förstå beroende ----------

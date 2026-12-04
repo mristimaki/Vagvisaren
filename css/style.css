@@ -576,6 +576,15 @@ main,
 .card-link .card-title,
 .card-link [data-text="forstaText"] { grid-column: 2; }
 
+/* Vägvisaren lyser upp kort när man skickas dit (PT-02) */
+.wizard.highlight {
+  animation: highlight 2s ease-out;
+}
+@keyframes highlight {
+  0%, 40% { box-shadow: 0 0 0 4px var(--color-salvia); }
+  100%    { box-shadow: 0 0 0 4px transparent; }
+}
+
 /* ---------- Smala skärmar och hög zoom (WCAG 1.4.10) ---------- */
 @media (max-width: 24em) {   /* cirka 384px, och 400 % zoom på en vanlig skärm */
   .card-chat { grid-template-columns: var(--ikonruta) minmax(0, 1fr); }
@@ -592,6 +601,7 @@ main,
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  .wizard.highlight { box-shadow: 0 0 0 4px var(--color-salvia); }
 }
 
 /* ---------- Större skärmar ---------- */
