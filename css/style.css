@@ -545,6 +545,17 @@ main,
 .badge  { display: inline-flex; align-items: center; gap: var(--space-2); }
 .card-compact .badge { display: flex; }
 
+.anonym-rad {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.anonym-rad .ikon {
+    flex-shrink: 0;
+    margin-block-start: 0.15em;
+}
+
 /* Språkval, snabbutgång och trygghetsrad: ikon bredvid texten */
 .lang-switch { display: flex; align-items: center; gap: var(--space-2); }
 .lang-switch ul { margin: 0; }

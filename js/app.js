@@ -98,7 +98,7 @@ function renderCard(a, kompakt = false) {
             <li class="card card-compact">
                 <h3 class="text-kortrubrik">${a.aktor}</h3>
                 <p>${L(a.beskrivning)}</p>
-                <p class="badge">${anonymIkon} ${anonym}</p>
+                <p class="anonym-rad">${anonymIkon} <span>${anonym}</span></p>
                 ${kontaktLank}
             </li>`;
     }
@@ -109,9 +109,9 @@ function renderCard(a, kompakt = false) {
             <h3 class="text-kortrubrik">${a.aktor}</h3>
             <p>${L(a.beskrivning)}</p>
             <p class="badges">
-                <span class="badge">${anonymIkon} ${anonym}</span>
                 <span class="badge">${ikoner[a.typ]} ${t("typ_" + a.typ)}</span>
             </p>
+            <p class="anonym-rad">${anonymIkon} <span>${anonym}</span></p>
             ${a.svarstid ? `<p>${t("svar")} ${L(a.svarstid)}</p>`
               : a.typ === "skriftligt" ? `<p>${t("svarstidSaknas")}</p>` : ""}
             ${a.oppettider ? `<p>${t("oppet")} ${L(a.oppettider)}</p>` : ""}
