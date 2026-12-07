@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Uppdateras av JavaScript för varje steg (K7) -->
     <title>Vägvisaren - hitta stöd vid missbruk</title>
-    <link rel="icon" href="svg/favicon.ico" type="image/svg+xml">
     <meta name="description" content="Svara på tre korta frågor och hitta stöd vid missbruk, för dig själv eller som anhörig.">
+    <!-- Neutral ikon i fliken, avslöjar inte vad sidan handlar om -->
+    <link rel="icon" href="svg/favicon.ico" type="image/svg+xml">
+    <!-- Förladda typsnitten som syns direkt, så att texten inte hoppar (CLS) -->
     <link rel="preload" href="fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
@@ -18,26 +20,25 @@
     <a class="hidden-link" href="https://www.smhi.se" data-quick-exit data-text="exitTitel">Lämna sidan snabbt</a>
 
     <header class="site-header">
-        <div class="side-header-top">
+        <div class="site-header-top">
             <!-- Logotypen leder tillbaka till steg 1 -->
-             <a class="logo" href="./">
+            <a class="logo" href="./">
                 <img src="svg/logo.svg" alt="" width="40" height="40">
                 <span>Vägvisaren</span>
-             </a>
-             <!-- TODO: menyknapp om den behövs (button + aria-expanded), K2 -->
+            </a>
         </div>
 
         <!-- Språkval: varje språknamn nämnt med sitt eget språk (WCAG 3.1.2, K10) -->
-         <nav class="lang-switch" aria-label="Språk">
+        <nav class="lang-switch" aria-label="Språk">
             <span data-ikon="sprak"></span>
             <ul>
                 <li><button type="button" data-lang="sv" lang="sv" aria-current="true">Svenska</button></li>
                 <li><button type="button" data-lang="en" lang="en">English</button></li>
                 <li><button type="button" data-lang="ar" lang="ar">العربية</button></li>
             </ul>
-         </nav>
+        </nav>
 
-        <!-- Snabbutgång (K12) -->
+        <!-- Snabbutgång (K12). Den dolda punkten ger en paus i skärmläsaren mellan rubrik och undertext -->
         <a class="quick-exit" href="https://www.smhi.se" data-quick-exit>
             <span data-ikon="lamna"></span>
             <span class="quick-exit-title" data-text="exitTitel">Lämna sidan snabbt</span>
@@ -47,33 +48,43 @@
     </header>
 
     <main id="innehall">
-        <!-- Vägvisaren: innehållet ritas av app.js (steg 1-3 och resultat) -->
-         <section class="wizard" id="vagvisare" aria-labelledby="vagvisare-rubrik">
-            <h1 id="vagvisare-rubrik" tabindex="-1">Du behöver inte möta allt ensam.</h1>
-            <!-- TODO: renderStep() och renderResults() fyller resten -->
-         </section>
-         
-         <!-- Chattkortet: koncept, statiskt i den här versionen (K1) -->
+        <!-- Vägvisaren: app.js ritar steg 1-3, resultat och Förstå beroende.
+             Steg 1 finns redan här så att sidan inte hoppar när app.js ritar om (CLS) -->
+        <section class="wizard" id="vagvisare" aria-labelledby="vagvisare-rubrik">
+            <h1 id="vagvisare-rubrik" class="text-rubrik-stor" tabindex="-1">Du behöver inte möta allt ensam.</h1>
+            <p class="text-brodtext">Oroar du dig för dig själv eller för någon du står nära? Svara på tre korta frågor, så visar vi var du kan få stöd. Det tar ungefär en minut och du är anonym hela vägen.</p>
+
+            <p>Steg 1 av 3</p>
+            <div class="steps" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
+
+            <h2 class="text-rubrik-fraga">Vem söker du stöd för?</h2>
+
+            <button type="button" class="btn-choice" data-value="sjalv">För mig själv</button>
+            <button type="button" class="btn-choice" data-value="anhorig">För någon jag står nära</button>
+            <button type="button" class="btn-choice" data-value="veta_mer">Jag vill bara veta mer</button>
+        </section>
+
+        <!-- Chattkortet: koncept, statiskt i den här versionen (K1) -->
         <aside class="card card-chat" aria-labelledby="chatt-rubrik">
-            <span class="ikonruta" aria-hidden="true">
             <span class="ikonruta" data-ikon="chatt"></span>
-            </span>
             <h2 id="chatt-rubrik" data-text="chattRubrik">Chatta anonymt</h2>
             <p class="pill" data-text="chattOppet">Öppet 08–22</p>
             <p><a href="#vagvisare" id="skriv-lank" data-text="chattSkriv">Hitta andra sätt att skriva anonymt</a></p>
             <p><span data-text="chattAkut">Vid akut situation ring</span> <a href="tel:112">112</a></p>
         </aside>
 
-          <a class="card card-link" href="#vagvisare" id="forsta-kort">
+        <!-- Förstå beroende: app.js visar vyn i vägvisaren -->
+        <a class="card card-link" href="#vagvisare" id="forsta-kort">
             <span class="ikonruta" data-ikon="forsta"></span>
             <h2 class="card-title" data-text="forstaRubrik">Förstå beroende</h2>
             <span data-text="forstaText">Kunskap och vägledning i din egen takt.</span>
             <span data-ikon="pil"></span>
-          </a>
+        </a>
 
-          <p class="trust"><span data-ikon="trygghet"></span> <span data-text="trygghet">Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.</span></p>
+        <p class="trust"><span data-ikon="trygghet"></span> <span data-text="trygghet">Du bestämmer själv vilket stöd du vill utforska och om du vill vara anonym.</span></p>
     </main>
 
+    <!-- Länkarna i sidfoten är platshållare i prototypen -->
     <footer class="site-footer">
         <div class="site-footer-inner">
             <p class="site-footer-name" data-text="siteName">Vägvisaren</p>
