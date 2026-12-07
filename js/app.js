@@ -106,7 +106,7 @@ function renderCard(a, kompakt = false) {
     // Stort kort. Svarstid visas bara för skriftlig kontakt
     return `
         <li class="card card-result">
-            <h3 class="text-kortrubrik">${a.aktor}</h3>
+            <h2 class="text-kortrubrik">${a.aktor}</h2>
             <p>${L(a.beskrivning)}</p>
             <p class="badges">
                 <span class="badge">${ikoner[a.typ]} ${t("typ_" + a.typ)}</span>
@@ -158,7 +158,7 @@ function renderResults(flyttaFokus = true) {
 
     wizard.innerHTML = `
         <div class="wizard-nav">
-            <button type="button" data-action="back">${t("tillbaka")}</button>
+            <button type="button" data-action="back">${ikoner.tillbaka} ${t("tillbaka")}</button>
             <button type="button" data-action="restart">${t("borjaOm")}</button>
         </div>
 
