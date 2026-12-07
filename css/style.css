@@ -1,3 +1,7 @@
+/* ==========================================================
+   Vägvisaren – stilmall
+   ========================================================== */
+
 /* ---------- Typsnitt, lokalt (inga tredjepartstjänster, K3) ---------- */
 @font-face {
   font-family: "Lato";
@@ -11,7 +15,7 @@
   font-weight: 700;
   font-display: swap;
 }
-/* Behövs bara om stor rubrik ska vara 900 (black) */
+/* Black (900) till stora rubriker */
 @font-face {
   font-family: "Lato";
   src: url("../fonts/lato-900.woff2") format("woff2");
@@ -32,7 +36,7 @@
 }
 
 :root {
-/* ---------- Färger: palett ---------- */
+  /* ---------- Färger: palett ---------- */
   --color-bakgrund:     #f5f0e8;
   --color-kort:         #faf7f2;
   --color-sektion:      #ede6da;
@@ -43,7 +47,7 @@
   --color-skogsgron:    #2A3C36;
   --color-text-dampad:  #55655f;
 
-/* ---------- Färger: roller ---------- */
+  /* ---------- Färger: roller ---------- */
   --color-text:                 var(--color-skogsgron);
   --color-text-secondary:       var(--color-text-dampad);
   --color-text-on-dark:         var(--color-kort);
@@ -52,12 +56,9 @@
   --color-link-on-dark:         var(--color-kort);
 
   --color-button-border:        var(--color-skogsgron);
-  --color-button-selected:      var(--color-skogsgron);
-  --color-button-selected-text: var(--color-kort);
 
   --color-exit-bg:              var(--color-terrakotta);
   --color-chatt-kort:           var(--color-salvia-ljus);
-  --color-chatt-stangd:         var(--color-kort);
   --color-forsta-kort:          var(--color-sektion);
   --color-resultat-kort:        var(--color-skogsgron);
   --color-sidfot:               var(--color-skogsgron);
@@ -65,7 +66,7 @@
   --color-steg-fylld:           var(--color-skogsgron);
   --color-steg-ofylld:          var(--color-kantlinje);
 
-/* Fokus (K4): minst 2px och minst 3:1 mot bakgrunden */
+  /* Fokus (K4): minst 2px och minst 3:1 mot bakgrunden */
   --color-fokus:                var(--color-skogsgron);
   --color-fokus-on-dark:        var(--color-kort);
   --fokus-bredd:                3px;
@@ -78,7 +79,7 @@
   --weight-bold:    700;
   --weight-black:   900;
 
-  /* ---------- Textstilar: storlek / radavstånd ---------- */
+  /* ---------- Textstilar: storlek / radavstånd (minst 16px) ---------- */
   --text-rubrik-stor-size:  1.625rem;  /* 26px */
   --text-rubrik-stor-lh:    1.875rem;  /* 30px */
 
@@ -93,15 +94,6 @@
 
   --text-knapptext-size:    1.0625rem; /* 17px */
   --text-knapptext-lh:      1.375rem;  /* Auto i Figma ≈ 22px */
-
-  --text-liten-size:        1rem;      /* 16px. Rättat: var 15px */
-  --text-liten-lh:          1.375rem;  /* 22px */
-
-  --text-etikett-size:      1rem;      /* 16px */
-  --text-etikett-lh:        1.25rem;   /* 20px, för etiketter på en rad */
-
-  --text-hjalptext-size:    1rem;      /* 16px */
-  --text-hjalptext-lh:      1.5rem;    /* 24px */
 
   /* ---------- Hörnradier ---------- */
   --radius-kort:     1.25rem;   /* 20px */
@@ -130,18 +122,18 @@
   --font-sans: var(--font-arabic);
 }
 
-/* ---------- GRUND ---------- */
+/* ---------- Grund ---------- */
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
 body {
-    margin: 0;
-    background: var(--color-bakgrund);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    font-size: var(--text-brodtext-size);
-    line-height: var(--text-brodtext-lh);
+  margin: 0;
+  background: var(--color-bakgrund);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-brodtext-size);
+  line-height: var(--text-brodtext-lh);
 }
 
 /* Arabisk text behöver lite mer luft */
@@ -207,37 +199,26 @@ a {
   font-weight: var(--weight-regular);
 }
 
-.text-brodtext-bold {
-  font-size: var(--text-brodtext-size);
-  line-height: var(--text-brodtext-lh);
-  font-weight: var(--weight-bold);
+/* ---------- Ikoner ---------- */
+.ikon {
+  inline-size: 1.25em;   /* följer textstorleken */
+  block-size: 1.25em;
+  flex-shrink: 0;
+  vertical-align: -0.2em;
 }
+/* Pilarna och lämna-ikonen speglas på arabiska */
+[dir="rtl"] .ikon-riktning { transform: scaleX(-1); }
 
-.text-knapptext {
-  font-size: var(--text-knapptext-size);
-  line-height: var(--text-knapptext-lh);
-  font-weight: var(--weight-bold);
+/* Ikonruta: ljus ruta med ikon, i chattkortet och Förstå beroende */
+.ikonruta {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ikonruta);
+  block-size: var(--ikonruta);
+  border-radius: var(--radius-ikonruta);
+  background: var(--color-ikonruta);
 }
-
-.text-liten {
-  font-size: var(--text-liten-size);
-  line-height: var(--text-liten-lh);
-  font-weight: var(--weight-regular);
-}
-
-.text-etikett {
-  font-size: var(--text-etikett-size);
-  line-height: var(--text-etikett-lh);
-  font-weight: var(--weight-bold);
-}
-
-.text-hjalptext {
-  font-size: var(--text-hjalptext-size);
-  line-height: var(--text-hjalptext-lh);
-  font-weight: var(--weight-regular);
-}
-
-/* ---------- Komponenter ---------- */
+.ikonruta svg { inline-size: 1.25rem; block-size: 1.25rem; }
 
 /* ---------- Dolda länkar: syns när de får fokus ---------- */
 .hidden-link {
@@ -264,24 +245,31 @@ a {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  font-size: var(--text-kortrubrik-size);
   font-weight: var(--weight-bold);
   text-decoration: none;
 }
 
 /* ---------- Språkval (K10) ---------- */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
 .lang-switch ul {
   display: flex;
   gap: var(--space-3);
-  margin: var(--space-2) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .lang-switch button {
-  min-block-size: 1.5rem;   /* WCAG 2.5.8: minst 24px */
+  min-block-size: 2.75rem;   /* 44px, lätt att träffa i mobilen */
   padding-inline: var(--space-1);
   background: none;
   border: 0;
   font: inherit;
+  font-size: var(--text-brodtext-size);
   color: inherit;
   cursor: pointer;
 }
@@ -291,18 +279,77 @@ a {
 }
 
 /* ---------- Snabbutgång (K12) ---------- */
+/* Ikon till vänster, rubrik och undertext under varandra */
 .quick-exit {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-3);
   margin-block-start: var(--space-3);
   padding: var(--space-3) var(--space-4);
   background: var(--color-exit-bg);
   border-radius: var(--radius-kort);
   text-decoration: none;
 }
-.quick-exit-title { font-weight: var(--weight-bold); }
+.quick-exit > [data-ikon] { grid-row: span 2; }   /* ikonen täcker båda raderna */
+.quick-exit .ikon { inline-size: 1.75rem; block-size: 1.75rem; }
+.quick-exit-title,
+.quick-exit-hint { grid-column: 2; }
+.quick-exit-title {
+  font-size: var(--text-knapptext-size);
+  font-weight: var(--weight-bold);
+}
 
-/* ---------- Val-knappar (K2: riktiga <button>) ---------- */
+/* ---------- Layout ---------- */
+main { padding-inline: var(--space-4); }
+
+/* Maxbredd för läsbarhet */
+.site-header,
+main,
+.site-footer-inner {
+  max-inline-size: 36rem;
+  margin-inline: auto;
+}
+
+/* ---------- Vägvisaren: ljust kort, som i Figma ---------- */
+.wizard {
+  margin-block: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-kort);
+  border-radius: var(--radius-kort);
+  box-shadow: var(--skugga-kort);
+}
+.wizard h1 { margin-block: 0 var(--space-3); }
+.wizard h2 { margin-block: var(--space-4) var(--space-3); }
+
+/* Vägvisaren lyser upp kort när man skickas dit (PT-02) */
+.wizard.highlight {
+  animation: highlight 2s ease-out;
+}
+@keyframes highlight {
+  0%, 40% { box-shadow: 0 0 0 4px var(--color-salvia); }
+  100%    { box-shadow: 0 0 0 4px transparent; }
+}
+
+/* Tillbaka och Börja om */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-block-end: var(--space-3);
+}
+.wizard-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;   /* 44px klickyta */
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Valknappar (K2: riktiga <button>) */
 .btn-choice {
   display: block;
   inline-size: 100%;
@@ -319,12 +366,8 @@ a {
   font-weight: var(--weight-bold);
   cursor: pointer;
 }
-.btn-choice[aria-pressed="true"] {
-  background: var(--color-button-selected);
-  color: var(--color-button-selected-text);
-}
 
-/* ---------- Stegindikator (K7) ---------- */
+/* Stegindikator (K7) */
 .steps {
   display: flex;
   gap: var(--space-2);
@@ -338,26 +381,7 @@ a {
 }
 .steps .is-done { background: var(--color-steg-fylld); }
 
-/* ---------- Tillbaka och Börja om ---------- */
-.wizard-nav {
-  display: flex;
-  justify-content: space-between;
-}
-.wizard-nav button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-block-size: 2.75rem;   /* 44px klickyta */
-  background: none;
-  border: 0;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
 /* ---------- Kort ---------- */
-main { padding-inline: var(--space-4); }
-
 .card {
   display: block;
   margin-block: var(--space-4);
@@ -366,19 +390,88 @@ main { padding-inline: var(--space-4); }
   background: var(--color-kort);
   box-shadow: var(--skugga-kort);
 }
-.card-chat   { background: var(--color-chatt-kort); }
-.card-chat.is-closed { background: var(--color-chatt-stangd); }
-.card-link   { background: var(--color-forsta-kort); text-decoration: none; }
+/* Jämnare luft i korten */
+.card p { margin-block: 0 var(--space-2); }
+.card p:last-child { margin-block-end: 0; }
+
+.pill {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-etikett);
+  background: var(--color-kort);
+}
+
+/* Rubriker i chattkortet och Förstå beroende = Kortrubrik */
+.card-chat h2,
+.card-link .card-title {
+  font-size: var(--text-kortrubrik-size);
+  line-height: var(--text-kortrubrik-lh);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- Chattkortet ---------- */
+/* Som i Figma: ikon | rubrik | öppettider, och texten under i linje med rubriken */
+.card-chat {
+  display: grid;
+  grid-template-columns: var(--ikonruta) 1fr auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  background: var(--color-chatt-kort);
+}
+.card-chat h2 { margin: 0; }
+.card-chat .pill {
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+.card-chat p:not(.pill) {
+  grid-column: 2 / -1;   /* från rubrikens kolumn till slutet */
+  margin: 0;
+}
+.card-chat a[href^="tel:"] { font-weight: var(--weight-bold); } /* 112 i fetstil, som i Figma */
+
+/* ---------- Förstå beroende ---------- */
+/* Ikonruta | rubrik och text under varandra | pil */
+.card-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  background: var(--color-forsta-kort);
+  text-decoration: none;
+}
+.card-link > .ikonruta          { grid-column: 1; grid-row: 1 / 3; }
+.card-link > [data-ikon="pil"]  { grid-column: 3; grid-row: 1 / 3; }
+.card-link .card-title {
+  display: block;
+  grid-column: 2;
+  margin: 0 0 var(--space-2);
+}
+.card-link [data-text="forstaText"] { grid-column: 2; }
+
+.forsta-lankar { padding-inline-start: var(--space-5); }
+.forsta-lankar li { margin-block-end: var(--space-3); }
+
+/* ---------- Resultat ---------- */
 .card-result {
   background: var(--color-resultat-kort);
   color: var(--color-text-on-dark);
 }
 .card-result a { color: var(--color-link-on-dark); }
 
-.forsta-lankar { padding-inline-start: var(--space-5); }
-.forsta-lankar li { margin-block-end: var(--space-3); }
-
 .result-list { list-style: none; padding: 0; margin: 0; }
+
+/* Märke för kontaktsätt: ikon + text */
+.badges { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.badge  { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* Anonymitet på egen rad (PT-01). Ikonen i linje med första textraden */
+.anonym-rad {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.anonym-rad .ikon { margin-block-start: 0.15em; }
 
 /* Ljust kort inuti "Andra sätt" (mörk bakgrund runt om) */
 .card-compact {
@@ -392,9 +485,7 @@ main { padding-inline: var(--space-4); }
 .card-result .card-compact a { color: var(--color-link); }
 .card-result .card-compact :focus-visible { outline-color: var(--color-fokus); }
 
-/* ---------- Andra sätt att få stöd: utfällbara grupper ---------- */
-.andra-satt h2 { margin-block-start: 0; }
-
+/* "Andra sätt att få stöd": utfällbara grupper */
 .andra-grupp summary {
   display: flex;
   align-items: center;
@@ -417,21 +508,19 @@ main { padding-inline: var(--space-4); }
   transform: rotate(-45deg);
   transition: transform 0.2s;
 }
-
 .andra-grupp[open] summary::before { transform: rotate(45deg); }
 
 /* Arabiska: kanterna speglas redan, så vridningen går åt andra hållet */
 [dir="rtl"] .andra-grupp summary::before { transform: rotate(45deg); }
 [dir="rtl"] .andra-grupp[open] summary::before { transform: rotate(-45deg); }
 
-.pill {
-  display: inline-block;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-etikett);
-  background: var(--color-kort);
+/* ---------- Trygghetsrad ---------- */
+.trust {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  color: var(--color-text-secondary);
 }
-
-.trust { color: var(--color-text-secondary); }
 
 /* ---------- Sidfot ---------- */
 .site-footer {
@@ -440,163 +529,18 @@ main { padding-inline: var(--space-4); }
   background: var(--color-sidfot);
   color: var(--color-text-on-dark-soft);
 }
-.site-footer a { color: var(--color-link-on-dark); }
-.site-footer ul { padding: 0; list-style: none; }
-
-/* ---------- Layout: maxbredd för läsbarhet ---------- */
-.site-header,
-main,
-.site-footer-inner {
-  max-inline-size: 36rem;
-  margin-inline: auto;
-}
-
-/* ==========================================================
-   Finslipning mot Figma
-   ========================================================== */
-
-/* Vägvisaren i ett ljust kort, som i Figma */
-.wizard {
-  margin-block: var(--space-4);
-  padding: var(--space-6) var(--space-5);
-  background: var(--color-kort);
-  border-radius: var(--radius-kort);
-  box-shadow: var(--skugga-kort);
-}
-.wizard h1 { margin-block: 0 var(--space-3); }
-.wizard h2 { margin-block: var(--space-4) var(--space-3); }
-
-/* Tillbaka och Börja om */
-.wizard-nav { margin-block-end: var(--space-3); }
-
-/* Sidhuvud: logga och språkval som i Figma */
-.logo { font-size: var(--text-kortrubrik-size); }
-.lang-switch button {
-  min-block-size: 2.75rem;           /* 44px, lätt att träffa i mobilen */
-  font-size: var(--text-brodtext-size);
-}
-.quick-exit-title { font-size: var(--text-knapptext-size); }
-
-/* Rubriker i chattkortet och Förstå beroende = Kortrubrik */
-.card-chat h2,
-.card-link .card-title {
-  font-size: var(--text-kortrubrik-size);
-  line-height: var(--text-kortrubrik-lh);
-  font-weight: var(--weight-bold);
-  margin: 0 0 var(--space-2);
-}
-.card-link .card-title { display: block; }
-
-/* Jämnare luft i korten */
-.card p { margin-block: 0 var(--space-2); }
-.card p:last-child { margin-block-end: 0; }
-
-/* Sidfoten: luft mellan länkarna (WCAG 2.5.8) */
 .site-footer-name {
   font-size: var(--text-kortrubrik-size);
   font-weight: var(--weight-bold);
   color: var(--color-text-on-dark);
 }
+.site-footer ul { padding: 0; list-style: none; }
+/* Luft mellan länkarna och minst 24px klickyta (WCAG 2.5.8) */
 .site-footer li + li { margin-block-start: var(--space-3); }
 .site-footer a {
   display: inline-block;
-  min-block-size: 1.5rem;            /* minst 24px klickyta */
-}
-
-/* Ikonruta: ljus ruta med ikon, används i chattkortet och Förstå beroende */
-.ikonruta {
-  display: grid;
-  place-items: center;
-  inline-size: var(--ikonruta);
-  block-size: var(--ikonruta);
-  border-radius: var(--radius-ikonruta);
-  background: var(--color-ikonruta);
-}
-.ikonruta svg { inline-size: 1.25rem; block-size: 1.25rem; }
-
-/* Chattkortet som i Figma: ikon | rubrik | öppettider,
-   och texten under i linje med rubriken */
-.card-chat {
-  display: grid;
-  grid-template-columns: var(--ikonruta) 1fr auto;
-  align-items: center;
-  column-gap: var(--space-3);
-  row-gap: var(--space-2);
-}
-.card-chat h2 { margin: 0; }
-.card-chat .pill {
-  margin: 0;
-  font-weight: var(--weight-bold);
-}
-.card-chat p:not(.pill) {
-  grid-column: 2 / -1;   /* från rubrikens kolumn till slutet */
-  margin: 0;
-}
-.card-chat a[href^="tel:"] { font-weight: var(--weight-bold); } /* 112 i fetstil, som i Figma */
-
-/* ---------- Ikoner ---------- */
-.ikon {
-  inline-size: 1.25em;   /* följer textstorleken */
-  block-size: 1.25em;
-  flex-shrink: 0;
-  vertical-align: -0.2em;
-}
-[dir="rtl"] .ikon-riktning { transform: scaleX(-1); }
-
-/* Märken på resultatkorten: ikon + text */
-.badges { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
-.badge  { display: inline-flex; align-items: center; gap: var(--space-2); }
-.card-compact .badge { display: flex; }
-
-.anonym-rad {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-}
-
-.anonym-rad .ikon {
-    flex-shrink: 0;
-    margin-block-start: 0.15em;
-}
-
-/* Språkval, snabbutgång och trygghetsrad: ikon bredvid texten */
-.lang-switch { display: flex; align-items: center; gap: var(--space-2); }
-.lang-switch ul { margin: 0; }
-.quick-exit .ikon { inline-size: 1.75rem; block-size: 1.75rem; }
-/* Snabbutgången: ikon till vänster, rubrik och underrad under varandra */
-.quick-exit {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: var(--space-3);
-}
-.quick-exit > [data-ikon] { grid-row: span 2; }   /* ikonen täcker båda raderna */
-.quick-exit-text { display: contents; }           /* om spannet finns: låt raderna ligga direkt i rutnätet */
-.quick-exit-title,
-.quick-exit-hint { grid-column: 2; }
-.trust { display: flex; gap: var(--space-2); align-items: flex-start; }
-
-/* Förstå beroende: ikonruta | rubrik och text under varandra | pil */
-.card-link {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  column-gap: var(--space-3);
-}
-
-.card-link > .ikonruta          { grid-column: 1; grid-row: 1 / 3; }
-.card-link > [data-ikon="pil"]  { grid-column: 3; grid-row: 1 / 3; }
-.card-link-text { display: contents; }                  /* om spannet finns */
-.card-link .card-title,
-.card-link [data-text="forstaText"] { grid-column: 2; }
-
-/* Vägvisaren lyser upp kort när man skickas dit (PT-02) */
-.wizard.highlight {
-  animation: highlight 2s ease-out;
-}
-@keyframes highlight {
-  0%, 40% { box-shadow: 0 0 0 4px var(--color-salvia); }
-  100%    { box-shadow: 0 0 0 4px transparent; }
+  min-block-size: 1.5rem;
+  color: var(--color-link-on-dark);
 }
 
 /* ---------- Smala skärmar och hög zoom (WCAG 1.4.10) ---------- */
