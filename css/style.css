@@ -344,6 +344,9 @@ a {
   justify-content: space-between;
 }
 .wizard-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   min-block-size: 2.75rem;   /* 44px klickyta */
   background: none;
   border: 0;

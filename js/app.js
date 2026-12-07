@@ -44,7 +44,7 @@ function renderStep(flyttaFokus = true) {
     wizard.innerHTML = `
         ${!forstaSteget ? `
             <div class="wizard-nav">
-                <button type="button" data-action="back">${t("tillbaka")}</button>
+                <button type="button" data-action="back">${ikoner.tillbaka} ${t("tillbaka")}</button>
                 <button type="button" data-action="restart">${t("borjaOm")}</button>
             </div>
         ` : ""}
@@ -199,7 +199,7 @@ function renderForsta(flyttaFokus = true) {
 
     wizard.innerHTML = `
         <div class="wizard-nav">
-            <button type="button" data-action="back">${t("tillbaka")}</button>
+            <button type="button" data-action="back">${ikoner.tillbaka} ${t("tillbaka")}</button>
         </div>
 
         <h1 id="vagvisare-rubrik" class="text-rubrik-stor" tabindex="-1">${t("forstaRubrik")}</h1>
