@@ -65,7 +65,7 @@ function renderStep(flyttaFokus = true) {
         ${knappar}
     `;
 
-    // Sidtitel och fokus (K7, K5)
+    // Sidtitel och fokus (K5, K7)
     document.title = forstaSteget ? t("pageTitle") : t("titelSteg", { n: state.step });
     if (flyttaFokus) {
         document.getElementById("vagvisare-rubrik").focus();
@@ -75,13 +75,13 @@ function renderStep(flyttaFokus = true) {
 /* ---------- Ritar ett kort för en kontaktväg ---------- */
 // kompakt = true används under "Andra sätt att få stöd"
 function renderCard(a, kompakt = false) {
-    // Anonymitet: tre nivåer, samma som i Figma (K1)
+    // Anonymitet: tre nivåer, skrivna som hela meningar (K1, PT-01)
     const anonym = {
         "anonymt": t("anonymt"),
         "pahittat-namn": t("pahittatNamn"),
         "anges-inte": t("anonymSaknas", { aktor: a.aktor })
     }[a.anonymitet];
-    
+
     // Ikon för anonymitet: sköld, eller info när den inte anges
     const anonymIkon = a.anonymitet === "anges-inte" ? ikoner.info : ikoner.anonym;
 
@@ -113,7 +113,7 @@ function renderCard(a, kompakt = false) {
             </p>
             <p class="anonym-rad">${anonymIkon} <span>${anonym}</span></p>
             ${a.svarstid ? `<p>${t("svar")} ${L(a.svarstid)}</p>`
-              : a.typ === "skriftligt" ? `<p>${t("svarstidSaknas")}</p>` : ""}
+            : a.typ === "skriftligt" ? `<p>${t("svarstidSaknas")}</p>` : ""}
             ${a.oppettider ? `<p>${t("oppet")} ${L(a.oppettider)}</p>` : ""}
             ${a.villkor ? `<p>${L(a.villkor)}</p>` : ""}
             ${a.epostTips ? `<p>${t("epostTips")}</p>` : ""}
@@ -176,7 +176,7 @@ function renderResults(flyttaFokus = true) {
         ` : ""}
     `;
 
-    // Sidtitel och fokus (K7, K5)
+    // Sidtitel och fokus (K5, K7)
     document.title = t("titelResultat");
     if (flyttaFokus) {
         document.getElementById("vagvisare-rubrik").focus();
@@ -209,7 +209,7 @@ function renderForsta(flyttaFokus = true) {
         <button type="button" class="btn-choice" data-action="restart">${t("forstaTillVagvisaren")}</button>
     `;
 
-    // Sidtitel och fokus (K7, K5)
+    // Sidtitel och fokus (K5, K7)
     document.title = t("titelForsta");
     if (flyttaFokus) {
         document.getElementById("vagvisare-rubrik").focus();
@@ -301,7 +301,7 @@ function restart() {
 const EXIT_URL = "https://www.smhi.se";
 
 function quickExit() {
-    try { sessionStorage.clear(); } catch (e) {} // try: lagringen kan vara spärrad i vissa webbläsare
+    try { sessionStorage.clear(); } catch (e) {}
     window.location.replace(EXIT_URL);
 }
 
@@ -339,7 +339,7 @@ document.addEventListener("keydown", (e) => {
     antalShift++;
     if (antalShift === 1) {
         // Första trycket startar 5 sekunders nedräkning
-        shiftTimer = setTimeout(() => {antalShift = 0; }, 5000);
+        shiftTimer = setTimeout(() => { antalShift = 0; }, 5000);
     }
     if (antalShift >= 3) {
         clearTimeout(shiftTimer);

@@ -14,7 +14,6 @@ const texts = {
     siteName: "Vägvisaren",
     skipLink: "Hoppa till innehållet",
     langLabel: "Välj språk",
-    menu: "Meny",
     exitTitel: "Lämna sidan snabbt",
     exitHint: "Öppnar en vädersida direkt",
     tillbaka: "Tillbaka",
@@ -66,8 +65,6 @@ const texts = {
     // ---------- Chattkortet (koncept) ----------
     chattRubrik: "Chatta anonymt",
     chattOppet: "Öppet 08-22",
-    chattStangd: "Chatten är stängd",
-    chattOppnar: "Öppnar kl. 08",
     chattSkriv: "Hitta andra sätt att skriva anonymt",
     chattAkut: "Vid akut situation ring",
 
@@ -103,7 +100,6 @@ const texts = {
     siteName: "Vägvisaren",
     skipLink: "Skip to content",
     langLabel: "Choose language",
-    menu: "Menu",
     exitTitel: "Leave this page quickly",
     exitHint: "Opens a weather website immediately",
     tillbaka: "Back",
@@ -154,8 +150,6 @@ const texts = {
     // ---------- Chattkortet (koncept) ----------
     chattRubrik: "Chat anonymously",
     chattOppet: "Open 8 am-10 pm",
-    chattStangd: "The chat is closed",
-    chattOppnar: "Opens at 8 am",
     chattSkriv: "Find other ways to write anonymously",
     chattAkut: "In an emergency, call",
 
@@ -191,7 +185,6 @@ const texts = {
     siteName: "Vägvisaren",
     skipLink: "انتقل إلى المحتوى",
     langLabel: "اختر اللغة",
-    menu: "القائمة",
     exitTitel: "مغادرة الصفحة بسرعة",
     exitHint: "يفتح صفحة الطقس فورًا",
     tillbaka: "رجوع",
@@ -231,6 +224,7 @@ const texts = {
     anonymt: "يمكنك أن تبقى مجهول الهوية",
     pahittatNamn: "يمكنك استخدام اسم مستعار",
     anonymSaknas: "لا يذكر {aktor} ما إذا كان بإمكانك البقاء مجهول الهوية. اسأل عن ذلك عند التواصل معهم.",
+    epostTips: "يمكنك استخدام عنوان بريد إلكتروني لا يحتوي على اسمك.",
     merOm: "المزيد عن {aktor}",
     oppet: "ساعات العمل:",
     typ_skriftligt: "كتابيًا",
@@ -241,8 +235,6 @@ const texts = {
     // ---------- Chattkortet (koncept) ----------
     chattRubrik: "دردشة مجهولة",
     chattOppet: "مفتوح من 08 إلى 22",
-    chattStangd: "الدردشة مغلقة",
-    chattOppnar: "تفتح الساعة 08",
     chattSkriv: "ابحث عن طرق أخرى للكتابة دون الكشف عن هويتك",
     chattAkut: "في حالات الطوارئ اتصل بالرقم",
 

@@ -1,62 +1,63 @@
 /*
-Vägvisaren - aktörer och kontaktvägar
-En post per KONTAKTVÄG (inte per organisation).
-Uppgifterna kommer från analysen.
+   Vägvisaren – aktörer och kontaktvägar
+   En post per kontaktväg, inte per organisation.
+   Uppgifterna kommer från aktörernas egna webbplatser (hämtade 2026-12-02).
+   Texter som visas har formen { sv, en, ar }.
 */
 
 const actors = [
-    {
-        aktor: "Al-Anon",
-        beskrivning: { sv: "För anhöriga och vänner", en: "For family and friends", ar: "للأقارب والأصدقاء" },
-        malgrupp: ["anhorig"],
-        amne: ["alkohol"],
-        typ: ["skriftligt"],
-        anonymitet: "anges-inte",
-        svarstid: null,
-        oppettider: null,
-        villkor: null,
-        epostTips: true,
-        kontakt: {
-            href: "mailto:af@al-anon.se",
-            text: { sv: "Skicka e-post till Al-Anon", en: "Email Al-Anon", ar: "أرسل بريدًا إلكترونيًا إلى Al-Anon"}
-        },
-        merInfo: "https://www.al-anon.se/kontakt"
+  {
+    aktor: "Al-Anon",
+    beskrivning: { sv: "För anhöriga och vänner", en: "For family and friends", ar: "للأقارب والأصدقاء" },
+    malgrupp: ["anhorig"],
+    amne: ["alkohol"],
+    typ: "skriftligt",
+    anonymitet: "anges-inte",
+    svarstid: null,
+    oppettider: null,
+    villkor: null,
+    epostTips: true,
+    kontakt: {
+        href: "mailto:af@al-anon.se",
+        text: { sv: "Skicka e-post till Al-Anon", en: "Email Al-Anon", ar: "أرسل بريدًا إلكترونيًا إلى Al-Anon"}
     },
-    {
-        aktor: "Al-Anon",
-        beskrivning: { sv: "Servicetelefon för anhöriga", en: "Support line for family and friends", ar: "خط هاتفي لدعم الأقارب" },
-        malgrupp: ["anhorig"],
-        amne: ["alkohol"],
-        typ: "telefon",
-        anonymitet: "anges-inte",
-        svarstid: null,
-        oppettider: { sv: "Måndagar 19-21", en: "Mondays 79 pm", ar: "أيام الاثنين 19–21" },
-        villkor: null,
-        epostTips: false,
-        kontakt: {
-        href: "tel:+46706109661",
-        text: { sv: "Ring 070-610 96 61", en: "Call 070-610 96 61", ar: "اتصل بالرقم 070-610 96 61" }
-        },
-        merInfo: "https://www.al-anon.se/kontakt"
+    merInfo: "https://www.al-anon.se/kontakt"
+  },
+  {
+    aktor: "Al-Anon",
+    beskrivning: { sv: "Servicetelefon för anhöriga", en: "Support line for family and friends", ar: "خط هاتفي لدعم الأقارب" },
+    malgrupp: ["anhorig"],
+    amne: ["alkohol"],
+    typ: "telefon",
+    anonymitet: "anges-inte",
+    svarstid: null,
+    oppettider: { sv: "Måndagar 19-21", en: "Mondays 79 pm", ar: "أيام الاثنين 19–21" },
+    villkor: null,
+    epostTips: false,
+    kontakt: {
+    href: "tel:+46706109661",
+    text: { sv: "Ring 070-610 96 61", en: "Call 070-610 96 61", ar: "اتصل بالرقم 070-610 96 61" }
     },
-    {
-        aktor: "Al-Anon",
-        beskrivning: { sv: "Möten för anhöriga och vänner", en: "Meetings for family and friends", ar: "اجتماعات للأقارب والأصدقاء" },
-        malgrupp: ["anhorig"],
-        amne: ["alkohol"],
-        typ: "traffas",
-        anonymitet: "anonymt",
-        svarstid: null,
-        oppettider: null,
-        villkor: null,
-        epostTips: false,
-        kontakt: {
-        href: "https://www.al-anon.se/moten",
-        text: { sv: "Hitta ett möte", en: "Find a meeting", ar: "ابحث عن اجتماع" }
-        },
-        merInfo: "https://www.al-anon.se"
+    merInfo: "https://www.al-anon.se/kontakt"
+  },
+  {
+    aktor: "Al-Anon",
+    beskrivning: { sv: "Möten för anhöriga och vänner", en: "Meetings for family and friends", ar: "اجتماعات للأقارب والأصدقاء" },
+    malgrupp: ["anhorig"],
+    amne: ["alkohol"],
+    typ: "traffas",
+    anonymitet: "anonymt",
+    svarstid: null,
+    oppettider: null,
+    villkor: null,
+    epostTips: false,
+    kontakt: {
+    href: "https://www.al-anon.se/moten",
+    text: { sv: "Hitta ett möte", en: "Find a meeting", ar: "ابحث عن اجتماع" }
     },
- {
+    merInfo: "https://www.al-anon.se"
+  },
+  {
     aktor: "Alkoholhjälpen",
     beskrivning: { sv: "För dig som dricker och för anhöriga", en: "For people who drink and their families", ar: "لمن يشرب الكحول ولأقاربه" },
     malgrupp: ["sjalv", "anhorig"],
@@ -145,7 +146,7 @@ const actors = [
     },
     epostTips: false,
     kontakt: {
-      href: "tel:+46187271470", 
+      href: "tel:+46187271470",
       text: { sv: "Ring 018-727 14 70", en: "Call 018-727 14 70", ar: "اتصل بالرقم 018-727 14 70" }
     },
     merInfo: "https://www.uppsala.se/stod-och-omsorg/socialt-stod-till-vuxna/skadligt-bruk-och-beroende/stod-vid-alkohol--drog--eller-spelproblem/rad--och-behandlingsgruppen/"
