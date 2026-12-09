@@ -31,7 +31,7 @@ const actors = [
     typ: "telefon",
     anonymitet: "anges-inte",
     svarstid: null,
-    oppettider: { sv: "Måndagar 19-21", en: "Mondays 79 pm", ar: "أيام الاثنين 19–21" },
+    oppettider: { sv: "Måndagar 19-21", en: "Mondays 7-9 pm", ar: "أيام الاثنين 19–21" },
     villkor: null,
     epostTips: false,
     kontakt: {
@@ -108,7 +108,7 @@ const actors = [
     typ: "telefon",
     anonymitet: "anges-inte",
     svarstid: null,
-    oppettider: { sv: "Dygnet runt", en: "24 hours a day", ar: "على مدار الساعة" }, // KONTROLLERA
+    oppettider: { sv: "Dygnet runt", en: "24 hours a day", ar: "على مدار الساعة" },
     villkor: null,
     epostTips: false,
     kontakt: {
